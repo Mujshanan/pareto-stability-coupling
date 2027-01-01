@@ -159,7 +159,7 @@ def main() -> int:
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print("PASS: 23M certificate-class partition and configuration memberships")
     print(json.dumps({"counts": result["counts"], "checks": checks}, indent=2, sort_keys=True))
     print(f"report: {args.output}")
