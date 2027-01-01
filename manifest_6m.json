@@ -1,0 +1,213 @@
+{
+  "theorem": "Six-Machine Local-to-Global Pareto Stability",
+  "four_stability_definition": "For every coalition Q subset of N with |Q| == 4 (allowing members of Q to remain fixed at their current state, so every feasible 2- or 3-machine redistribution extends to a feasible 4-machine redistribution with identical payoff-delta vectors d^0, d^1), no feasible redistribution y on Q has (d^0 . lambda, d^1 . lambda) in P = {(a,b) : a >= 0, b >= 0, a + b > 0} for strictly positive lambda in R_{>0}^6.",
+  "opt_generator_verification": {
+    "range_M": "0..15",
+    "nonincreasing_triples_checked": 56,
+    "weak_majorization_holds_for_all": true,
+    "opt_sets": {
+      "0": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "1": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "2": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "3": [
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "4": [
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "5": [
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "6": [
+        [
+          4,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          0
+        ]
+      ],
+      "7": [
+        [
+          5,
+          2,
+          0
+        ]
+      ],
+      "8": [
+        [
+          4,
+          4,
+          0
+        ],
+        [
+          5,
+          3,
+          0
+        ]
+      ],
+      "9": [
+        [
+          5,
+          4,
+          0
+        ]
+      ],
+      "10": [
+        [
+          4,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          0
+        ]
+      ],
+      "11": [
+        [
+          5,
+          4,
+          2
+        ],
+        [
+          5,
+          5,
+          1
+        ]
+      ],
+      "12": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          2
+        ]
+      ],
+      "13": [
+        [
+          5,
+          4,
+          4
+        ],
+        [
+          5,
+          5,
+          3
+        ]
+      ],
+      "14": [
+        [
+          5,
+          5,
+          4
+        ]
+      ],
+      "15": [
+        [
+          5,
+          5,
+          5
+        ]
+      ]
+    }
+  },
+  "counts": {
+    "total_configs": 230230,
+    "filter_eliminated": 206479,
+    "surviving_swept": 23751,
+    "zero_canon_total": 3589,
+    "zero_canon_true_empty": 979,
+    "zero_canon_nonzero_all_neg_prefix": 1824,
+    "zero_canon_has_expanded_opt": 786,
+    "configs_with_expanded_pairs": 20948,
+    "canonical_opt_pairs": 310976,
+    "expanded_opt_pairs": 949673,
+    "new_pairs_from_ties": 638697,
+    "total_certificates_stored": 153263,
+    "max_support": 7,
+    "max_integer_coefficient": 1510,
+    "coverage_breakdown": {
+      "AL_23M": 3516,
+      "AL_2M": 354615,
+      "BE_23M": 1664,
+      "BE_2M": 25647,
+      "GLOBAL_23M": 587,
+      "GLOBAL_2M": 563127,
+      "PAIR_2M": 517
+    },
+    "mode_breakdown": {
+      "PER_CERT_23M": 807,
+      "PER_CERT_23M_GLOBAL_REM": 179,
+      "PER_CERT_2M": 10158,
+      "S1_2M": 9804
+    },
+    "row_tag_usage": {
+      "alpha": 126323,
+      "beta": 17474,
+      "lemma1": 52296,
+      "move2_dom_strict": 180,
+      "move2_equal": 42604,
+      "move2_single": 262505,
+      "move3_dom_strict": 656,
+      "move3_equal": 1397,
+      "move3_single": 5474,
+      "pos": 63180
+    }
+  },
+  "export_parts_elapsed_seconds": 265.42,
+  "merge_elapsed_seconds": 1.65,
+  "archive_files_bytes_total": 2685569,
+  "files": {
+    "filter_eliminated_6m.csv.gz": {
+      "bytes": 961213,
+      "sha256": "6d3cc9c51347908154c54443dafd0014637e5ccc2ee1f2d3cffcae1d8f342a94"
+    },
+    "zero_opt_6m.jsonl.gz": {
+      "bytes": 50225,
+      "sha256": "b251416272e83f796ac4e7836fc8bc7f856eb217a51f7fccddac2055e260bff2"
+    },
+    "certificates_6m.jsonl.gz": {
+      "bytes": 1674131,
+      "sha256": "a8a11cdc393abfa684c52bbf34f60c5b0dbacb5210eaf2276eb26f6c4cf35dfb"
+    }
+  }
+}

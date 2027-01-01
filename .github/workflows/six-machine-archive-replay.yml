@@ -1,0 +1,39 @@
+name: Six-machine archive replay
+
+on:
+  push:
+    branches:
+      - Pareto-Stability-Coupling-Analysis
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "manifest_6m.json"
+      - "certificates_6m.jsonl.gz"
+      - "filter_eliminated_6m.csv.gz"
+      - "zero_opt_6m.jsonl.gz"
+      - "verify_6m_archive.py"
+      - "verification/inspect_6m_core.py"
+      - "verification/six_machine_core_memberships.json"
+      - ".github/workflows/six-machine-archive-replay.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  archive-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile replay tools
+        run: python -m py_compile verify_6m_archive.py verification/inspect_6m_core.py
+      - name: Replay exact core partition and memberships
+        run: python verification/inspect_6m_core.py
+      - name: Replay full six-machine archive
+        run: python verify_6m_archive.py
