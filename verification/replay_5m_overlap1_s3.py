@@ -15,6 +15,8 @@ from pathlib import Path
 
 H = (0, 0, 3, 4, 6, 7)
 EXPECTED_SHA256 = "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f"
+EXPECTED_FIXTURE_SHA256 = "66cb9015f52bbc005117b598994550164f221c8b4afbddd71b42a37362c55861"
+SOURCE_ARCHIVE_SHA256 = EXPECTED_SHA256
 
 
 def digest(path: Path) -> str:
@@ -155,15 +157,18 @@ def verify_proof(ms, branch, q, opt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("archive", type=Path)
+    ap.add_argument("--fixture", action="store_true", help="read the committed S3-only JSONL fixture instead of the full gzip archive")
     ap.add_argument("--output", type=Path, default=Path("verification/overlap1_s3_bridge_replay.json"))
     args = ap.parse_args()
     sha = digest(args.archive)
-    if sha != EXPECTED_SHA256:
-        raise SystemExit(f"archive SHA mismatch: {sha}")
+    expected_sha = EXPECTED_FIXTURE_SHA256 if args.fixture else EXPECTED_SHA256
+    if sha != expected_sha:
+        raise SystemExit(f"input SHA mismatch: {sha}; expected {expected_sha}")
     opt = opt_sets()
     s3_branches, all_s3_proofs, overlap1 = [], [], []
     overlap_counts = Counter()
-    with gzip.open(args.archive, "rt", encoding="utf-8") as f:
+    opener = open if args.fixture else gzip.open
+    with opener(args.archive, "rt", encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
             if rec.get("type") != "MOTZKIN":
@@ -184,7 +189,7 @@ def main():
     records = []
     for rec, bi, pi, branch, q in overlap1:
         result = verify_proof([tuple(x) for x in rec["ms"]], branch, q, opt)
-        records.append({"config_idx": rec["idx"], "branch_index": bi, "proof_index": pi,
+        records.append({"config_idx": rec["idx"], "branch_index": branch.get("source_branch_index", bi), "proof_index": pi,
                         "Q0_ord": q["Q0_ord"], "Q1_ord": q["Q1_ord"],
                         "intersection": sorted(set(q["Q0_ord"]) & set(q["Q1_ord"])),
                         "union": sorted(set(q["Q0_ord"]) | set(q["Q1_ord"])),
@@ -192,8 +197,10 @@ def main():
 
     report = {
         "schema": "five-machine-overlap-one-s3-bridge-replay/1",
-        "source": {"archive": args.archive.name, "bytes": args.archive.stat().st_size, "sha256": sha},
-        "scope": "Only explicit proofs_3 in S3 branches whose Q0_ord and Q1_ord supports intersect in exactly one machine; not the full overlap-one candidate-pair miner.",
+        "source": {"archive": args.archive.name, "bytes": args.archive.stat().st_size, "sha256": sha,
+                   "source_archive_sha256": SOURCE_ARCHIVE_SHA256 if args.fixture else None,
+                   "input_kind": "S3-only extracted fixture" if args.fixture else "full compressed archive"},
+        "scope": "Only explicit proofs_3 in S3 branches whose Q0_ord and Q1_ord supports intersect in exactly one machine; not the full overlap-one candidate-pair miner. Fixture mode verifies the 11 extracted S3 branch records only and does not establish that the source archive contains no additional S3 records.",
         "counts": {"S3_branches": len(s3_branches), "explicit_proofs3": len(all_s3_proofs),
                    "proofs_by_support_intersection": dict(sorted(overlap_counts.items())),
                    "overlap_one_proofs_verified": len(records),
