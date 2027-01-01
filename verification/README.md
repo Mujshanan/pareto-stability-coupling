@@ -2,41 +2,47 @@
 
 ## Six-machine archive
 
-The independently reported six-machine verification package consists of:
+The committed verifier source is verification/verify_6m_archive.py. The full replay package still requires:
 
 - manifest_6m.json
 - filter_eliminated_6m.csv.gz
 - zero_opt_6m.jsonl.gz
 - certificates_6m.jsonl.gz
-- verify_6m_archive.py
 - a raw stdout/stderr log recording Python version, command, elapsed time, and exit status.
 
-Expected command:
+Expected command after these files are placed together:
 
     python verify_6m_archive.py .
 
-The verifier is intended to check hashes and sizes, the full 230,230-configuration partition, all filter witnesses, zero-canonical classifications, OPT[M] weak-majorization exhaustiveness, all 153,263 Motzkin certificates, coverage of all 949,673 expanded pairs, and three deliberate negative controls.
+The expected checks are hashes and sizes, the full 230,230-configuration partition, all filter witnesses, zero-canonical classifications, OPT[M] weak-majorization exhaustiveness, all 153,263 Motzkin certificates, coverage of all 949,673 expanded pairs, and three deliberate negative controls.
 
-## Verifier hardening required before repository PASS
+## Hardening implemented in the committed verifier
 
-The supplied verifier draft should be strengthened before it is committed as the authoritative checker:
+The committed source now:
 
-1. Reject a repeated config_idx while reading filter_eliminated_6m.csv.gz; checking only the final set cardinality is insufficient to rule out a duplicate replacing a missing record.
-2. Check 0 <= config_idx < 230230 at every input record.
-3. Check that each record contains exactly six valid states and that states are in the declared canonical order.
-4. Recompute the canonical multiset index from the complete ordered universe and check the index-to-ms correspondence for filter, certificate, and zero-OPT records.
-5. Track zero-OPT record indices separately, so duplicate HAS_EXPANDED_OPT cross-reference rows cannot pass unnoticed.
-6. Reject unknown certificate levels explicitly; accept only 2M and 23M.
-7. Check that the number of filter, certificate, and zero-OPT records agrees with the manifest's per-class counts, not only the combined partition.
+1. Rejects repeated or overlapping configuration indices in the filter and certificate records.
+2. Checks the configuration-index range.
+3. Checks exactly six valid machine states in canonical state order.
+4. Tracks zero-OPT record indices separately and rejects duplicate zero-OPT rows.
+5. Rejects unknown certificate levels and scopes.
+6. Checks the expected 20,948 certificate-bearing configurations and cross-checks all 786 zero-canonical certificate references against the certificate archive.
+7. Checks all 3,589 zero-OPT records and the final 230,230-index partition.
 
-These are verifier-completeness checks. Their absence does not show that the archive is wrong; it means the exact partition claim is not yet fully guarded by the supplied implementation.
+## Remaining verification obligations
+
+- Confirm the exact exporter definition of config_idx and, if it is a fixed lexicographic enumeration, independently recompute the index-to-multiset mapping. The current verifier checks index range, uniqueness, partition coverage, and canonical state order; it does not yet reconstruct the exporter’s index formula.
+- Compare every expected per-class count against manifest fields once the authoritative manifest is imported.
+- Execute the committed verifier against the exact archive from a clean checkout.
+- Preserve the verifier's raw output, Python version, elapsed time, exit code, and input hashes.
+
+These remaining items are distinct from the reported prior run. Until the archive and manifest are in this repository and the committed version is replayed, repository-local reproducibility remains ABSTAIN.
 
 ## Exact arithmetic and trust boundary
 
 - Use integer or rational certificate coefficients only.
-- Reconstruct every premise row from the configuration and the declared move rules; do not trust row labels supplied by the archive.
+- Reconstruct every premise row from the configuration and declared move rules; do not trust row labels supplied by the archive.
 - Require positive Motzkin multipliers and at least one strict premise row.
-- Check the exact vector identity in Q^6.
+- Check the exact vector identity in \(\mathbb Q^6\).
 - Check certificate coverage independently of certificate validity.
 - Run deliberate mutations of coefficients, support vectors, row tags, and configuration identifiers.
 - Record the precise command, runtime, interpreter version, hashes, and exit code.
