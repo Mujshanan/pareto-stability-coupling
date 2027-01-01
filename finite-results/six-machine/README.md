@@ -57,6 +57,10 @@ The result is for the declared six-machine model, state space, payoff, positive 
 
 The OPT[M] triples are algebraic majorants used in the weighted inequality argument. They need not themselves be feasible coalition reallocations. The bridge is weak majorization plus rearrangement/Abel summation, followed by certificates built from universally valid stability/order premises.
 
+## Exploratory H-family controls
+
+A separate report records six completed payoff-profile control scans and a baseline depth-3 core inspection. The results are exploratory and have not been independently replayed; the ordinary linear profile timed out and remains ABSTAIN. See [H-family-control-scan.md](H-family-control-scan.md) for the counts, convexity correction, counting ambiguities, and required source artifacts. This note does not upgrade the universal six-machine theorem claim.
+
 ## Reproducibility state in this repository
 
 **Summary transferred; source artifacts not yet imported.** The current repository does not yet contain the archive, manifest, verifier script, or raw run log. A fresh clone cannot reproduce the reported PASS yet. The authoritative files to import are listed in the verification directory.
