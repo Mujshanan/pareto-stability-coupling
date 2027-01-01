@@ -41,7 +41,7 @@ Result: PASS in 4.39 seconds.
 - Exact resource conservation checked on every stored 2M/3M move row.
 - Branch weight-order constraints, Lemma-1 rows, OPT[M] membership, and strict/weak row kinds checked.
 
-The raw replay is preserved in verification/five_machine_semantic_replay.log.
+The raw replay is preserved in verification/five_machine_semantic_replay.log. The separate archive-integrity replay is preserved in verification/five_machine_integrity_replay.log.
 
 The trust boundary remains: this validates the stored archive's row semantics and proof identities; it does not independently prove the exporter searched every possible branch or establish the OPT-to-raw-feasible-witness reduction. The compressed archive itself is not committed yet, so a clean clone still cannot replay the audit without importing it.
 
