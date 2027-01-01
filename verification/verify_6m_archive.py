@@ -463,7 +463,7 @@ def main():
                 raise ValueError(f"Duplicate or overlapping certificate config_idx: {cidx}")
             seen_indices.add(cidx)
             cert_indices.add(cidx)
-            cert_configs[cidx] = (rec["was_zero_canon"], rec["n_expanded_pairs"])
+            cert_configs[cidx] = (rec["was_zero_canon"], rec["n_expanded_pairs"], ms)
 
             need_3m = any(c.get("level") == "23M" for c in rec["certs"])
             v2 = build_valid_premise_tags(ms, by2, by3, False)
@@ -520,6 +520,7 @@ def main():
             if cat == "HAS_EXPANDED_OPT":
                 assert cidx in cert_configs and cert_configs[cidx][0] is True
                 assert cert_configs[cidx][1] == rec["n_expanded_pairs"]
+                assert cert_configs[cidx][2] == ms, f"Zero-OPT cross-reference multiset mismatch at {cidx}"
                 n_xref += 1
                 zero_xref_indices.add(cidx)
             else:
