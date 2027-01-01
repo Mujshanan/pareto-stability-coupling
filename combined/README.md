@@ -27,3 +27,6 @@ but only if that is the actual intended case split. If the intended structure di
 The five- and six-machine disjoint-triple stability results are recorded under finite-results. They are important finite results in this research area, but must not be substituted for NP-1 through NP-4 unless the original case definitions explicitly identify them.
 
 The single-reallocation Recovery Lemma is a separate, stronger target and remains open in the current research ledger.
+
+
+The formal proof checklist is in [the combined theorem template](theorem.md). That file remains explicitly OPEN until the four source cases are defined and the case-cover relation is established.
