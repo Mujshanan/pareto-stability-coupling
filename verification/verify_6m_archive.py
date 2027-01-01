@@ -285,8 +285,8 @@ def verify_single_cert(cert_obj, valid_2m, valid_23m):
         raise ValueError(f"Unknown certificate scope: {scope!r}")
     if not isinstance(terms, list) or not terms:
         raise ValueError("Empty or malformed certificate terms")
-    if not isinstance(target, list):
-        raise ValueError("Malformed certificate target")
+    if scope in ("AL", "BE", "PAIR") and not isinstance(target, list):
+        raise ValueError("Malformed scoped certificate target")
 
     valid_prem = valid_2m if level == "2M" else valid_23m
     allowed_extra = set()
@@ -299,13 +299,13 @@ def verify_single_cert(cert_obj, valid_2m, valid_23m):
             raise ValueError("BE target must have six coordinates")
         allowed_extra.add(("beta", tuple(target)))
     elif scope == "PAIR":
-        if len(target) != 2 or len(target[0]) != 6 or len(target[1]) != 6:
+        if (
+            len(target) != 2
+            or not all(isinstance(v, list) and len(v) == 6 for v in target)
+        ):
             raise ValueError("PAIR target must contain two six-coordinate vectors")
         allowed_extra.add(("alpha", tuple(target[0])))
         allowed_extra.add(("beta", tuple(target[1])))
-    elif scope == "GLOBAL":
-        if target not in (None, [], {}):
-            raise ValueError("GLOBAL certificate must not carry a scoped target")
 
     acc = [Fraction(0)] * 6
     has_strict = False
