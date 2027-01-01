@@ -8,10 +8,10 @@ The exact definitions of the four cases have not yet been recovered into this re
 
 | Case | Exact input class | Stability premise | Target conclusion | Status |
 |---|---|---|---|---|
-| NP-1 | To be transcribed | To be transcribed | To be transcribed | Definition missing |
-| NP-2 | To be transcribed | To be transcribed | To be transcribed | Definition missing |
-| NP-3 | To be transcribed | To be transcribed | To be transcribed | Definition missing |
-| NP-4 | To be transcribed | To be transcribed | To be transcribed | Definition missing |
+| [NP-1](NP-1.md) | To be transcribed | To be transcribed | To be transcribed | Definition missing |
+| [NP-2](NP-2.md) | To be transcribed | To be transcribed | To be transcribed | Definition missing |
+| [NP-3](NP-3.md) | To be transcribed | To be transcribed | To be transcribed | Definition missing |
+| [NP-4](NP-4.md) | To be transcribed | To be transcribed | To be transcribed | Definition missing |
 
 ## Required record for each case
 
