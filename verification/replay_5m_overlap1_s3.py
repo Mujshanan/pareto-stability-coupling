@@ -93,6 +93,19 @@ def verify_proof(ms, branch, q, opt):
             assert i not in rank and 0 <= i < 5
             rank[i] = group_index
     assert set(rank) == set(range(5))
+    # Independently validate the full branch weight-class order against
+    # every strict payoff-coordinate dominance relation.
+    for i in range(5):
+        for j in range(5):
+            if i == j:
+                continue
+            if H[ms[i][0]] > H[ms[j][0]] or H[ms[i][1]] > H[ms[j][1]]:
+                assert rank[i] <= rank[j]
+
+    # Bind the proof wrapper's compact u/v fields to the exact strict-side
+    # triple_opt metadata, not merely to a matching vector identity.
+    assert B[0]["meta"]["u"] == q["u"]
+    assert B[1]["meta"]["u"] == q["v"]
 
     a_sum = [0] * 5
     b_sum = [0] * 5
