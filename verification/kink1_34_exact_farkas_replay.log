@@ -1,0 +1,65 @@
+KINK-1 EXACT FARKAS BRANCH-COVER REPLAY
+Date: 2027-01-01
+Repository: Mujshanan/pareto-stability-coupling
+Branch: M3-46-kink_1-Pairs
+PR: https://github.com/Mujshanan/pareto-stability-coupling/pull/1
+
+Source audit:
+  path: kink1_46_pairs_exact_audit.json
+  Git blob SHA-1: 34500575ae98c0d8460d2d7bad050888da83385d
+  payoff: H=(0,3,4,6,9,13)
+  classifications checked:
+    INFEASIBLE_4STABLE: 22
+    REFUTED_234M_RESTRICTED: 12
+  separate COUNTEREXAMPLE records: 12 (already independently verified)
+
+Proof bundle:
+  path: verification/kink1_34_exact_farkas_proof.json.gz.b64
+  compressed JSON SHA-256: 074767898d237cd029194fa10c49915ee137be1d78956472473bd7db08926d50
+  compressed bytes: 152478
+  uncompressed JSON bytes: 3532521
+  schema: kink1-34-4stability-farkas-branch-cover/1
+
+Independent verifier:
+  path: verification/replay_kink1_34_farkas_bundle.py
+  standard-library only; no LP solver used during replay.
+
+GitHub Actions:
+  workflow: Kink-1 exact Farkas replay (34 records)
+  run: https://github.com/Mujshanan/pareto-stability-coupling/actions/runs/53197732998
+  result: SUCCESS
+  job: exact-farkas-replay
+  Python: 3.13
+
+Output:
+  PASS: original audit Git blob and all 34 source records bound exactly
+  PASS: all 34 opposing complementary-triple moves reconstructed
+  PASS: every explicit four-machine blocker checked for state validity and both resource totals
+  PASS: all 1,403 branch nodes have an exhaustive three-way avoidance split
+  PASS: all 2,840 terminal rational Farkas contradictions verified
+
+Summary:
+  source records: 34
+  configurations: 14
+  proof nodes: 4243
+  branch nodes: 1403
+  Farkas leaves: 2840
+  nonzero Farkas multipliers: 13963
+  maximum depth: 11
+  source classifications: 22 INFEASIBLE_4STABLE + 12 REFUTED_234M_RESTRICTED
+
+Mathematical structure:
+  Scale a hypothetical strictly positive opposing-triple weight vector so lambda_i>=1 and both strict triple gains are at least 1.
+  At each branch, an explicitly feasible four-machine blocker is Pareto-positive at a rational candidate lambda.
+  Any stable lambda must avoid it by satisfying one of exactly three alternatives:
+    d0.lambda <= -1
+    d1.lambda <= -1
+    d0.lambda = d1.lambda = 0
+  Each terminal region is refuted by an exact rational Farkas identity with nonnegative inequality multipliers and free equality multipliers.
+
+Trust boundary:
+  This is an independent exact branch-cover proof for the 34 listed source records.
+  It is not a reproduction of the historical BnB/Motzkin search or its reported 7-13 node counts.
+  Each branch uses one explicitly reconstructed feasible four-machine blocker; every terminal leaf is an exact rational Farkas contradiction.
+  The 12 COUNTEREXAMPLE records are a separate, already verified result.
+  No merge has been performed.
