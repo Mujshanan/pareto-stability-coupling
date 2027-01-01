@@ -1,0 +1,371 @@
+{
+  "schema": "five-machine-overlap-one-s3-bridge-replay/1",
+  "source": {
+    "archive": "certificates_5m.jsonl.gz",
+    "bytes": 879232,
+    "sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f"
+  },
+  "scope": "Only explicit proofs_3 in S3 branches whose Q0_ord and Q1_ord supports intersect in exactly one machine. This is not the full 115,287-candidate overlap-one miner.",
+  "counts": {
+    "s3_branches": 11,
+    "explicit_proofs3": 20,
+    "proof_support_intersections": {
+      "1": 10,
+      "2": 10
+    },
+    "overlap_one_proofs_verified": 10,
+    "distinct_overlap_one_configs": 9
+  },
+  "invariant": {
+    "weak_side": "All A-side rows are lemma1, order, or move_equal.",
+    "strict_side": "Exactly two triple_opt rows: one for coordinate 0 and one for coordinate 1.",
+    "supports": "The two 3-machine supports intersect in one machine and union to all five machines.",
+    "cancellation": "For each proof, the exact positive-integer A-side row combination equals the negative of the two strict-side OPT row combination."
+  },
+  "proof_records": [
+    {
+      "config_idx": 10125,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 3
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 10410,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 3
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 10615,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        1,
+        2
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 2
+      },
+      "A_sum": [
+        -3,
+        -1,
+        3,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        1,
+        -3,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 26295,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 2
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 26580,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 2
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 26785,
+      "proof_index": 0,
+      "Q0": [
+        3,
+        1,
+        2
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 2
+      },
+      "A_sum": [
+        -3,
+        -1,
+        3,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        1,
+        -3,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 51342,
+      "proof_index": 1,
+      "Q0": [
+        3,
+        2,
+        0
+      ],
+      "Q1": [
+        4,
+        3,
+        1
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 1,
+        "order": 1
+      },
+      "A_sum": [
+        3,
+        -3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        -3,
+        3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 51342,
+      "proof_index": 2,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 1,
+        "move_equal": 1
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 51627,
+      "proof_index": 1,
+      "Q0": [
+        3,
+        2,
+        1
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 3
+      },
+      "A_sum": [
+        -3,
+        3,
+        -1,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        -3,
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "config_idx": 51832,
+      "proof_index": 2,
+      "Q0": [
+        3,
+        1,
+        2
+      ],
+      "Q1": [
+        4,
+        3,
+        0
+      ],
+      "intersection": [
+        3
+      ],
+      "A_kinds": {
+        "lemma1": 2
+      },
+      "A_sum": [
+        -3,
+        -1,
+        3,
+        0,
+        1
+      ],
+      "B_sum": [
+        3,
+        1,
+        -3,
+        0,
+        -1
+      ]
+    }
+  ],
+  "result": "PASS",
+  "trust_boundary": "This independently checks the ten stored overlap-one S3 proof objects. It does not reproduce the full candidate-pair search or the reported 115,287 candidate pairs, 18,912 exact types, or 647 patterns."
+}

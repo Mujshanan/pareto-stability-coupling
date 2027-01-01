@@ -1,0 +1,29 @@
+$ python verification/replay_5m_overlap1_s3.py certificates_5m.jsonl.gz
+PASS: overlap-one explicit S3 bridge-cancellation proofs
+{
+  "S3_branches": 11,
+  "distinct_overlap_one_configs": 9,
+  "explicit_proofs3": 20,
+  "overlap_one_proofs_verified": 10,
+  "proofs_by_support_intersection": {
+    "1": 10,
+    "2": 10
+  }
+}
+report: verification/overlap1_s3_bridge_replay.json
+
+Environment: Python 3.13.5
+Input archive: certificates_5m.jsonl.gz (Library materialized copy)
+Input bytes: 879232
+Input SHA-256: 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
+
+Checks performed for each of the ten overlap-one proofs:
+- Both triple supports intersect in exactly one machine and union to all five machines.
+- The full branch class order respects every strict payoff-coordinate dominance relation.
+- The proof wrapper's top-level u/v values bind exactly to the two strict-side triple_opt row metadata.
+- The strict side has exactly two triple_opt rows, one for coordinate 0 and one for coordinate 1.
+- Both OPT targets are independently reconstructed and checked against OPT[M].
+- Weak-side lemma1/order rows are reconstructed; move_equal is rechecked for both resource coordinates.
+- All coefficients are positive integers and the exact weighted sum of all rows is zero.
+
+Scope: explicit proofs_3 in S3 branches whose Q0_ord and Q1_ord supports intersect in exactly one machine. The full overlap-one candidate-pair miner is not run by this script.

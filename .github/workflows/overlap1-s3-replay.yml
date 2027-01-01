@@ -1,0 +1,42 @@
+name: Five-machine overlap-one S3 replay
+
+on:
+  push:
+    branches:
+      - audit/5m-overlap-one-s3-bridge
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "verification/replay_5m_overlap1_s3.py"
+      - "verification/overlap1_s3_bridge_replay.json"
+      - "verification/overlap1_s3_bridge_replay.log"
+      - "verification/overlap1_s3_source_fixture.jsonl.gz.b64"
+      - ".github/workflows/overlap1-s3-replay.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  overlap-one-s3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Decode provenance-bound S3 fixture
+        shell: bash
+        run: |
+          base64 --decode verification/overlap1_s3_source_fixture.jsonl.gz.b64 > "$RUNNER_TEMP/overlap1_s3_fixture.jsonl.gz"
+          gzip -dc "$RUNNER_TEMP/overlap1_s3_fixture.jsonl.gz" > "$RUNNER_TEMP/overlap1_s3_fixture.jsonl"
+      - name: Compile replay
+        run: python -m py_compile verification/replay_5m_overlap1_s3.py
+      - name: Replay ten overlap-one S3 proofs
+        run: >-
+          python verification/replay_5m_overlap1_s3.py
+          --fixture "$RUNNER_TEMP/overlap1_s3_fixture.jsonl"
+          --output "$RUNNER_TEMP/overlap1_s3_replay.json"
