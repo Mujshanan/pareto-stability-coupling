@@ -1,0 +1,28 @@
+Date: 2027-01-01
+Interpreter: Python 3.13.5
+Verifier: verification/verify_5m_semantic_archive.py
+Verifier SHA-256: 1ab7b7c2305c6d0b2a5fd7774cd11a61787e15d556ab9e3be07f0e49cedbf3be
+Git blob SHA: 89fd2d8f32d6e01209187b53556a2a4f698d096c
+Archive: certificates_5m.jsonl.gz
+Archive SHA-256: 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
+Command: python verification/verify_5m_semantic_archive.py certificates_5m.jsonl.gz
+
+PASS: OPT[M] weak-majorization exhaustiveness (56 triples).
+PASS: canonical configuration archive partition (53,130/53,130).
+PASS: branch counts {'S2A': 3092, 'S2B': 246, 'S1': 1116, 'S3': 11}.
+PASS: all 29,403 Motzkin identities exact; all 100,785 rows semantically reconstructed.
+Row counts:
+  A lemma1                    4,884
+  A move_coupled_weak         9,015
+  A move_equal                4,297
+  A move_single              39,205
+  A order                     2,117
+  B move_coupled_strict       1,204
+  B move_dom_strict           5,612
+  B pos                       6,144
+  B triple_opt               28,307
+
+TRUST BOUNDARY:
+The verifier reconstructs all stored premise rows, including 2M/3M moves, resource conservation, branch weight order, OPT[M] membership, and exact Motzkin identities. It does not independently prove that the exporter enumerated every possible branch/candidate or complete the OPT-to-raw-feasible-witness reduction.
+
+Elapsed wall time: 4.39 s; exit code: 0
