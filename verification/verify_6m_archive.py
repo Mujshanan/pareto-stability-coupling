@@ -505,6 +505,7 @@ def main():
     n_neg = 0
     n_xref = 0
     zero_indices = set()
+    zero_xref_indices = set()
     with gzip.open(archive_dir / "zero_opt_6m.jsonl.gz", "rt", encoding="utf-8") as zf:
         for line in zf:
             rec = json.loads(line)
@@ -520,6 +521,7 @@ def main():
                 assert cidx in cert_configs and cert_configs[cidx][0] is True
                 assert cert_configs[cidx][1] == rec["n_expanded_pairs"]
                 n_xref += 1
+                zero_xref_indices.add(cidx)
             else:
                 if cidx in seen_indices:
                     raise ValueError(f"Unexpected duplicate/overlapping zero-OPT config_idx: {cidx}")
@@ -578,6 +580,9 @@ def main():
                     raise ValueError(f"Unknown zero-OPT category {cat!r}")
 
     assert n_true == 979 and n_neg == 1824 and n_xref == 786
+    assert len(cert_indices) == 20948
+    expected_xref_indices = {i for i, (was_zero, _) in cert_configs.items() if was_zero}
+    assert zero_xref_indices == expected_xref_indices
     assert len(zero_indices) == ZERO_COUNT
     assert len(seen_indices) == CONFIG_COUNT
     assert seen_indices == set(range(CONFIG_COUNT))
