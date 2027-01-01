@@ -10,9 +10,13 @@ The committed verifier source is verification/verify_6m_archive.py. The full rep
 - certificates_6m.jsonl.gz
 - a raw stdout/stderr log recording Python version, command, elapsed time, and exit status.
 
-Expected command after these files are placed together:
+After placing the archive and manifest in the verification directory, run from the repository root:
 
-    python verify_6m_archive.py .
+    python verification/verify_6m_archive.py verification/
+
+Or run from the verification directory:
+
+    cd verification && python verify_6m_archive.py .
 
 The expected checks are hashes and sizes, the full 230,230-configuration partition, all filter witnesses, zero-canonical classifications, OPT[M] weak-majorization exhaustiveness, all 153,263 Motzkin certificates, coverage of all 949,673 expanded pairs, and three deliberate negative controls.
 
