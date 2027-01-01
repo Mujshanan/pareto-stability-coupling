@@ -82,9 +82,10 @@ def verify_proof(ms, branch, q, opt):
     assert len(B) == 2
     assert all(x["meta"]["kind"] == "triple_opt" for x in B)
     assert all(x["meta"]["kind"] in {"lemma1", "order", "move_equal"} for x in A)
-    assert {x["meta"]["c"] for x in B} == {0, 1}
-    assert set(B[0]["meta"]["Q_ord"]) == set(q["Q0_ord"])
-    assert set(B[1]["meta"]["Q_ord"]) == set(q["Q1_ord"])
+    assert [x["meta"]["c"] for x in B] == [0, 1]
+    assert B[0]["meta"]["Q_ord"] == q["Q0_ord"]
+    assert B[1]["meta"]["Q_ord"] == q["Q1_ord"]
+    assert len(set(q["Q0_ord"]) | set(q["Q1_ord"])) == 5
 
     rank = {}
     for group_index, group in enumerate(branch["cls_order"]):
@@ -141,7 +142,7 @@ def verify_proof(ms, branch, q, opt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("archive", type=Path)
-    ap.add_argument("--output", type=Path, default=Path("overlap1_s3_bridge_replay.json"))
+    ap.add_argument("--output", type=Path, default=Path("verification/overlap1_s3_bridge_replay.json"))
     args = ap.parse_args()
     sha = digest(args.archive)
     if sha != EXPECTED_SHA256:
