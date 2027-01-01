@@ -52,8 +52,9 @@ These hashes identify the two original source artifacts retrieved and checked. T
 
 | Source file | Bytes | SHA-256 |
 |---|---:|---|
-| manifest_5m.csv | 3,131,280 | 3929c09eee54ffc8d6e18864a6f5d3654d47ee3f62f94f2736d5efddbcd50372 |
-| certificates_5m.jsonl.gz | 879,232 | 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f |
+| manifest_5m.csv (original CRLF) | 3,131,280 | 3929c09eee54ffc8d6e18864a6f5d3654d47ee3f62f94f2736d5efddbcd50372 |
+| manifest_5m.csv (committed LF copy) | 3,078,149 | eca129e3820dfd4253968e2b66cce10749135000b19ddfefcac97125866ad7a7 |
+| certificates_5m.jsonl.gz (original source) | 879,232 | 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f |
 
 The Library archive appeared with a duplicate-safe filename. Its bytes were checked under that filename; the canonical filename above is the intended release name.
 
