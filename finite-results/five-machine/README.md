@@ -17,9 +17,14 @@
 | MOTZKIN | 4,266 |
 | **Total** | **53,130** |
 
-## Independently replayed archive-integrity audit
+## Independently replayed archive and semantic audits
 
-The source files were retrieved from the research Library and audited in the current session. The new repository verifier at verification/verify_5m_archive_integrity.py independently:
+The source files were retrieved from the research Library and audited in the current session. The repository now contains two independent layers:
+
+1. verification/verify_5m_archive_integrity.py — canonical partition, manifest/archive mapping, and exact Motzkin identity checks.
+2. verification/verify_5m_semantic_archive.py — reconstruction of all stored premise rows from the finite model, including feasible move/resource checks, branch weight-order checks, OPT[M] targets, and exact Motzkin identities.
+
+The integrity verifier:
 
 - regenerated the full lexicographic universe of 53,130 unordered five-machine multisets;
 - checked every manifest index-to-multiset mapping;
@@ -41,6 +46,24 @@ Reported/replayed counts:
 | **Total** | **4,465** | **29,403** |
 
 The old 1,103-proof discrepancy is reconciled: these were partial Stage 2A attempts not serialized when 246 branches proceeded to complete Stage 2B refutations.
+
+### Semantic replay
+
+The semantic verifier was executed on the source archive and returned PASS in 4.39 seconds (Python 3.13.5). It reconstructed 100,785 premise rows:
+
+| Premise kind | Side A | Side B |
+|---|---:|---:|
+| lemma1 | 4,884 | 0 |
+| move_coupled_weak | 9,015 | 0 |
+| move_equal | 4,297 | 0 |
+| move_single | 39,205 | 0 |
+| order | 2,117 | 0 |
+| move_coupled_strict | 0 | 1,204 |
+| move_dom_strict | 0 | 5,612 |
+| pos | 0 | 6,144 |
+| triple_opt | 0 | 28,307 |
+
+Raw replay output is preserved in verification/five_machine_semantic_replay.log. The trust boundary remains important: the semantic verifier validates every stored row and proof object, but does not by itself establish completeness of exporter search over all branches or the OPT-to-raw-feasible-witness reduction.
 
 ### Trust boundary
 
