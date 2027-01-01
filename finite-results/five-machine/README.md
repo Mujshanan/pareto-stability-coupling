@@ -48,7 +48,7 @@ This replay establishes archive/manifest consistency and the exact arithmetic id
 
 ## Exact source artifact hashes
 
-These hashes identify the two source artifacts retrieved and checked. The files are not yet copied into this Git repository; retain the original source files when publishing a fully self-contained release.
+These hashes identify the two original source artifacts retrieved and checked. The manifest has now been committed in this repository as an LF-normalized CSV copy; its Git blob SHA is f6bbae7cf73826aa542b81e7363aa5a1d58b8ce3 and its committed text is 3,078,149 bytes. The original Library manifest used CRLF line endings, so its original SHA-256 below is not the hash of the normalized GitHub copy. The compressed proof archive is not yet committed.
 
 | Source file | Bytes | SHA-256 |
 |---|---:|---|
