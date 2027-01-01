@@ -1,0 +1,37 @@
+name: Pareto Separation exact restricted audits
+
+on:
+  push:
+    branches:
+      - docs/separation-conjecture-statement
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "open-problems/separation-conjecture.md"
+      - "open-problems/README.md"
+      - "verification/separation/**"
+      - ".github/workflows/separation-exact-audits.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-restricted-audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile standard-library verifiers
+        run: python -m py_compile verification/separation/*.py
+      - name: Verify arbitrary-weight two-core/filler exclusion
+        run: python verification/separation/core_triple_fourmove_exclusion.py
+      - name: Verify equal-weight opposing witness interval
+        run: python verification/separation/equal_weight_cfg19_parametric.py
+      - name: Verify non-equal fixed-weight opposing witness
+        run: python verification/separation/verify_separation_witness.py
