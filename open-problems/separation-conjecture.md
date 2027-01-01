@@ -195,3 +195,16 @@ The missing implication is global: prove that every six-machine 4-stable configu
 - The exact 46-record counterexample audit for the alternative single-kink profile \(H=(0,3,4,6,9,13)\) is also a different family; it does not decide this \(H_a\) conjecture.
 - The stronger single-reallocation Recovery Lemma is not the same proposition as the disjoint-triple opposing-pair conjecture.
 - The old \(8/3\) threshold is withdrawn. The Pareto cone used here is \(\mathcal P\), not a total-gain-only stability condition.
+
+
+## 9. Reproducibility record
+
+The following exact standard-library scripts are included under `verification/separation/`:
+
+- `core_triple_fourmove_exclusion.py`: checks all 81 disjunctive branch assignments for each of the two cores; 76 are infeasible and five are boundary-only, with no positive strictness margin.
+- `equal_weight_cfg19_parametric.py`: enumerates all 25,873 feasible nonidentity replacements on the 15 four-machine coalitions and verifies the exact equal-weight stable interval ((5/2,3)).
+- `verify_separation_witness.py`: checks the non-equal weight vector ((7,3,1,9,10,10)), all 9,613 feasible nonidentity four-machine replacements, and the exact fixed-witness interval ((50/19,20/7)). It verifies (a=53/20=2.65) as a strict sub-(8/3) opposing-pair witness.
+
+The GitHub Actions workflow `.github/workflows/separation-exact-audits.yml` ran as [run #1](https://github.com/Mujshanan/pareto-stability-coupling/actions/runs/53200516531) and passed all three verifiers on Python 3.13. The run confirms these restricted exact results are reproducible from the repository.
+
+**Verification boundary:** this CI run does not test arbitrary six-machine configurations with arbitrary positive real weights, and it does not prove (mathcal A\cap(1,5/2)=\varnothing). It verifies only the three scopes stated above. The global conjecture remains OPEN / ABSTAIN.
