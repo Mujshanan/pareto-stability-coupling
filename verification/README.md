@@ -23,7 +23,7 @@ Run once the source files are available locally:
 
     python verification/verify_5m_archive_integrity.py --manifest path/to/manifest_5m.csv --archive path/to/certificates_5m.jsonl.gz
 
-Trust boundary: this verifier checks the canonical partition, archive/manifest mapping, metadata row-side type classification, and exact linear identities. It does not independently prove that each tagged row is semantically valid for the mathematical model or establish completeness/soundness of the archive generator. The source files are not yet committed in this repository, so a fresh clone cannot replay this result until they are imported.
+Trust boundary: this verifier checks the canonical partition, archive/manifest mapping, metadata row-side type classification, and exact linear identities. It does not independently prove that each tagged row is semantically valid for the mathematical model or establish completeness/soundness of the archive generator. The manifest is now committed at finite-results/five-machine/manifest_5m.csv. The compressed certificate archive is still absent, so a fresh clone cannot replay this result until certificates_5m.jsonl.gz is imported.
 
 ## Six-machine archive
 
