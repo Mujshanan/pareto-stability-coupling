@@ -208,3 +208,16 @@ The following exact standard-library scripts are included under `verification/se
 The GitHub Actions workflow `.github/workflows/separation-exact-audits.yml` ran as [run #1](https://github.com/Mujshanan/pareto-stability-coupling/actions/runs/53200516531) and passed all three verifiers on Python 3.13. The run confirms these restricted exact results are reproducible from the repository.
 
 **Verification boundary:** this CI run does not test arbitrary six-machine configurations with arbitrary positive real weights, and it does not prove (mathcal A\cap(1,5/2)=\varnothing). It verifies only the three scopes stated above. The global conjecture remains OPEN / ABSTAIN.
+
+
+## 10. Partial exact product-cell cover at a = 5/2 (2027-01-01)
+
+The exact local arrangement over all 1,771 unordered triple supports identifies 38 candidate supports (22 with locally stable positive coordinate-0 moves and 18 with locally stable positive coordinate-1 moves), yielding 396 ordered support-pair cases.
+
+The currently saved product-cell triangulation shards cover 284 of those 396 indices in the non-contiguous ranges [0,1), [20,21), [36,37), [56,330), and [334,341). Across these shards, 241,153 rational product simplices were processed: 241,108 were assigned a uniform four-machine Pareto blocker and 45 remain unresolved. The unresolved simplex counts are pair 20: 6; pair 36: 14; pair 289: 5; pair 317: 10; pair 335: 10. Missing support-pair index ranges are [1,20), [21,36), [37,56), [330,334), and [341,396).
+
+The cover criterion is exact and affine: one move among all 15 four-machine coalitions must have both weighted gain coordinates nonnegative at every simplex vertex and strictly positive total gain at some vertex. This is sufficient for Pareto positivity on the simplex relative interior. Unresolved means this single-uniform-blocker search did not cover the simplex; it is not a stable counterexample.
+
+**Certificate limitation:** the current shard JSON stores aggregate per-pair covered counts, not the identity of the selected blocker for each successful simplex. The generator can recompute the decisions, and the bundled range [0,1) smoke replay matches the saved counts, but the 241,108 successful decisions are not yet self-contained replay certificates. A subsequent artifact must persist each selected coalition, replacement, and pair of gain vectors.
+
+This is a partial cover of products formed from the 38 candidate supports, not a proof that every possible opposing pair reduces to those supports. The global lower bound A intersect (1,5/2) = empty therefore remains **OPEN / ABSTAIN**, and the global claim a_opp = 5/2 remains conjectural. Detailed counts and reproduction instructions: [partial product-cell cover report](../finite-results/six-machine/opposing-pair-product-cell-cover-a5-2.md). The evidence bundle SHA-256 is `0f5896f6002902f75f4525808829ea45b2cb1527eec0533b27c6c2f4f49ae600`.
