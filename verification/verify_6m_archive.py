@@ -582,7 +582,7 @@ def main():
 
     assert n_true == 979 and n_neg == 1824 and n_xref == 786
     assert len(cert_indices) == 20948
-    expected_xref_indices = {i for i, (was_zero, _) in cert_configs.items() if was_zero}
+    expected_xref_indices = {i for i, (was_zero, _, _ms) in cert_configs.items() if was_zero}
     assert zero_xref_indices == expected_xref_indices
     assert len(zero_indices) == ZERO_COUNT
     assert len(seen_indices) == CONFIG_COUNT
