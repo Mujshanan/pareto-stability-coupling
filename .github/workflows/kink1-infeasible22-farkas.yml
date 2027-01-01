@@ -1,0 +1,42 @@
+name: Kink-1 exact infeasibility replay
+
+on:
+  push:
+    branches:
+      - M3-46-kink_1-Pairs
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "kink1_46_pairs_exact_audit.json"
+      - "verification/verify_kink1_infeasible22_farkas.py"
+      - ".github/workflows/kink1-infeasible22-farkas.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-farkas-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned candidate-generation LP engine
+        run: python -m pip install scipy==1.17.0
+      - name: Generate and exactly replay all 22 branch-cover proofs
+        run: |
+          python verification/verify_kink1_infeasible22_farkas.py \
+            kink1_46_pairs_exact_audit.json \
+            --output "$RUNNER_TEMP/kink1_22_infeasible_exact_proof.json"
+      - name: Upload exact Farkas proof trees
+        uses: actions/upload-artifact@v4
+        with:
+          name: kink1-22-infeasible-exact-proof
+          path: \${{ runner.temp }}/kink1_22_infeasible_exact_proof.json
+          if-no-files-found: error
+          retention-days: 90
