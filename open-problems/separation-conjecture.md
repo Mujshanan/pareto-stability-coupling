@@ -196,28 +196,58 @@ The missing implication is global: prove that every six-machine 4-stable configu
 - The stronger single-reallocation Recovery Lemma is not the same proposition as the disjoint-triple opposing-pair conjecture.
 - The old \(8/3\) threshold is withdrawn. The Pareto cone used here is \(\mathcal P\), not a total-gain-only stability condition.
 
-
 ## 9. Reproducibility record
 
 The following exact standard-library scripts are included under `verification/separation/`:
 
 - `core_triple_fourmove_exclusion.py`: checks all 81 disjunctive branch assignments for each of the two cores; 76 are infeasible and five are boundary-only, with no positive strictness margin.
-- `equal_weight_cfg19_parametric.py`: enumerates all 25,873 feasible nonidentity replacements on the 15 four-machine coalitions and verifies the exact equal-weight stable interval ((5/2,3)).
+- `equal_weight_cfg19_parametric.py`: enumerates all 25,873 feasible nonidentity four-machine replacements on the 15 four-machine coalitions and verifies the exact equal-weight stable interval ((5/2,3)).
 - `verify_separation_witness.py`: checks the non-equal weight vector ((7,3,1,9,10,10)), all 9,613 feasible nonidentity four-machine replacements, and the exact fixed-witness interval ((50/19,20/7)). It verifies (a=53/20=2.65) as a strict sub-(8/3) opposing-pair witness.
 
 The GitHub Actions workflow `.github/workflows/separation-exact-audits.yml` ran as [run #1](https://github.com/Mujshanan/pareto-stability-coupling/actions/runs/53200516531) and passed all three verifiers on Python 3.13. The run confirms these restricted exact results are reproducible from the repository.
 
 **Verification boundary:** this CI run does not test arbitrary six-machine configurations with arbitrary positive real weights, and it does not prove (mathcal A\cap(1,5/2)=\varnothing). It verifies only the three scopes stated above. The global conjecture remains OPEN / ABSTAIN.
 
-
 ## 10. Partial exact product-cell cover at a = 5/2 (2027-01-01)
 
 The exact local arrangement over all 1,771 unordered triple supports identifies 38 candidate supports (22 with locally stable positive coordinate-0 moves and 18 with locally stable positive coordinate-1 moves), yielding 396 ordered support-pair cases.
 
-The currently saved product-cell triangulation shards cover 284 of those 396 indices in the non-contiguous ranges [0,1), [20,21), [36,37), [56,330), and [334,341). Across these shards, 241,153 rational product simplices were processed: 241,108 were assigned a uniform four-machine Pareto blocker and 45 remain unresolved. The unresolved simplex counts are pair 20: 6; pair 36: 14; pair 289: 5; pair 317: 10; pair 335: 10. Missing support-pair index ranges are [1,20), [21,36), [37,56), [330,334), and [341,396).
+The currently saved product-cell triangulation shards cover 284 of those 396 indices in the non-contiguous ranges [0,1), [20,21), [36,37), [56,330), and [334,341). Across these shards, 241,153 rational product simplices were processed: 241,108 were assigned a uniform four-machine Pareto blocker and 45 remain unresolved. The unresolved simplex counts are pair 20: 6; pair 36: 14; pair 289: 5; pair 317: 10; pair 335: 10. Missing support-pair ranges are [1,20), [21,36), [37,56), [330,334), and [341,396).
 
-The cover criterion is exact and affine: one move among all 15 four-machine coalitions must have both weighted gain coordinates nonnegative at every simplex vertex and strictly positive total gain at some vertex. This is sufficient for Pareto positivity on the simplex relative interior. Unresolved means this single-uniform-blocker search did not cover the simplex; it is not a stable counterexample.
+The cover criterion is exact and affine: one move among all 15 four-machine coalitions must have both weighted gain coordinates nonnegative at every simplex vertex and strictly positive total gain at some vertex. This is a sufficient blocker criterion on the simplex relative interior. Unresolved means the search did not find one such uniform blocker; it is not a stable counterexample.
 
-**Certificate limitation:** the current shard JSON stores aggregate per-pair covered counts, not the identity of the selected blocker for each successful simplex. The generator can recompute the decisions, and the bundled range [0,1) smoke replay matches the saved counts, but the 241,108 successful decisions are not yet self-contained replay certificates. A subsequent artifact must persist each selected coalition, replacement, and pair of gain vectors.
+**Inventory audit:** all 69 listed shard files passed byte-size and SHA-256 checks. Their index ranges have no duplicates and cover exactly the declared 284 indices. Every shard's top-level counts satisfy product_simplices = blocked_simplices + unresolved_simplices; its per-pair rows reconcile to the same totals. The totals are 241,153 / 241,108 / 45, with unresolved counts 20:6, 36:14, 289:5, 317:10, 335:10.
 
-This is a partial cover of products formed from the 38 candidate supports, not a proof that every possible opposing pair reduces to those supports. The global lower bound A intersect (1,5/2) = empty therefore remains **OPEN / ABSTAIN**, and the global claim a_opp = 5/2 remains conjectural. Detailed counts and reproduction instructions: [partial product-cell cover report](../finite-results/six-machine/opposing-pair-product-cell-cover-a5-2.md). The evidence bundle SHA-256 is `0f5896f6002902f75f4525808829ea45b2cb1527eec0533b27c6c2f4f49ae600`.
+**Important normalization correction (2027-01-01):** the current product-cell code normalizes the two triple weight vectors independently and concatenates them. This imposes equal total weight on the two disjoint triples. A general six-machine positive weight vector has an additional relative-mass parameter. Writing normalized triple weights as u and v and setting t = sum(lambda on A)/(sum(lambda on A)+sum(lambda on B)), the global projective weight vector is (t u, (1-t) v), with 0<t<1. The current product-cell triangulation omits t and therefore covers only the equal-mass slice t=1/2, not the full five-dimensional projective weight domain. The 241,108 covered simplices are not a global arbitrary-weight exclusion.
+
+The successful blocker identity is also not stored per simplex in the current shard format; only aggregate covered counts are stored. The generator can recompute the decisions, but the saved JSON shards are not self-contained proof certificates. A certificate-producing revision should persist the selected coalition, replacement, and both gain vectors for every covered simplex, followed by an independent checker.
+
+## 11. Complete local triple-support arrangement at a = 5/2 (2027-01-01)
+
+A separate exact arrangement run covers **all 1,771 unordered triple supports** drawn from the 21-state space. For each support, it constructs the rational arrangement of all local coordinate-gain zero lines in the open positive three-weight simplex and represents every two-dimensional cell, one-dimensional cell, and zero-dimensional face by an exact rational point. Every resource-preserving triple replacement is classified by exact integer gain signs.
+
+Corrected consolidated counts:
+
+| Quantity | Exact count |
+| --- | ---: |
+| Triple supports in universe | 1,771 |
+| Arrangement face representatives | 4,107,859 |
+| Locally 3-stable representatives | 2,622 |
+| Triple types with at least one locally stable weight face | 264 |
+| Supports admitting a locally stable positive coordinate-0 move | 22 |
+| Such coordinate-0 representatives | 508 |
+| Supports admitting a locally stable positive coordinate-1 move | 18 |
+| Such coordinate-1 representatives | 597 |
+| Ordered coordinate-0 / coordinate-1 support pairs | 396 |
+
+The arrangement partition manifest has 159 non-overlapping chunks covering the full half-open range [0,1771). Ten overlapping or auxiliary chunks were ignored. An earlier consolidation double-counted the overlap [1110,1115) by selecting both [1105,1115) and [1110,1120); the corrected total is 4,107,859, not 4,124,181. The corrected consolidated JSON has SHA-256 `19ce763abd0321d7e24b55119c2901c39f45b5f14c109f80b7dcfad2a5dfbe83`.
+
+This closes the local support-classification obligation at the fixed parameter a=5/2: no other triple support can carry a locally 3-stable move with positive gain in the designated coordinate. It does not by itself close the six-machine problem, because mixed four-machine blockers couple weights across the two triples.
+
+A representative-point screen pairs 508 coordinate-0 and 597 coordinate-1 rays, giving 303,276 representative pairs across the 396 support pairs. All are eliminated by nine necessary 2+2 coalition tests. This is a representative screen, not a continuous product-cell proof.
+
+The 38-support product-cell cover in Section 10 is only partial and, as noted there, is additionally restricted to equal total weight on the two triples. The missing relative-mass parameter t and the 45 unresolved simplices must be handled before it can support an arbitrary-weight global lower bound. The raw 159 arrangement chunks, full generator, and per-simplex blocker certificates have not yet been imported into this repository branch; this documentation records their exact local audit and hash but is not a clean-clone replay package.
+
+**Current conclusion:** the local triple-support reduction is complete at a=5/2. The global lower bound \(\mathcal A\cap(1,5/2)=\varnothing\) remains **OPEN / ABSTAIN**. The exact upper witness proves \(a_{\mathrm{opp}}\le5/2\), but no unrestricted proof of equality is claimed.
+
+Detailed audit note: [opposing-pair local-arrangement audit](../finite-results/six-machine/opposing-pair-local-arrangement-audit-2027-01-01.md).
