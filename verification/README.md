@@ -25,6 +25,26 @@ Run once the source files are available locally:
 
 Trust boundary: this verifier checks the canonical partition, archive/manifest mapping, metadata row-side type classification, and exact linear identities. It does not independently prove that each tagged row is semantically valid for the mathematical model or establish completeness/soundness of the archive generator. The manifest is now committed at finite-results/five-machine/manifest_5m.csv. The compressed certificate archive is still absent, so a fresh clone cannot replay this result until certificates_5m.jsonl.gz is imported.
 
+
+
+### Five-machine semantic replay
+
+The semantic verifier source is verification/verify_5m_semantic_archive.py. It was run against the exact source certificate archive (SHA-256 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f) under Python 3.13.5.
+
+Result: PASS in 4.39 seconds.
+
+- 56 nonincreasing triples checked for OPT[M] weak-majorization exhaustiveness.
+- 53,130 canonical configurations checked.
+- 4,465 branch records checked.
+- 29,403 Motzkin identities checked exactly.
+- 100,785 premise rows reconstructed and checked from their metadata.
+- Exact resource conservation checked on every stored 2M/3M move row.
+- Branch weight-order constraints, Lemma-1 rows, OPT[M] membership, and strict/weak row kinds checked.
+
+The raw replay is preserved in verification/five_machine_semantic_replay.log.
+
+The trust boundary remains: this validates the stored archive's row semantics and proof identities; it does not independently prove the exporter searched every possible branch or establish the OPT-to-raw-feasible-witness reduction. The compressed archive itself is not committed yet, so a clean clone still cannot replay the audit without importing it.
+
 ## Six-machine archive
 
 The committed verifier source is verification/verify_6m_archive.py. The full replay package still requires:
