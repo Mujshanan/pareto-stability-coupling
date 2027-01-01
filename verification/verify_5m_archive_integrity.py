@@ -31,6 +31,8 @@ EXPECTED_BRANCHES = {"S1": 1116, "S2A": 3092, "S2B": 246, "S3": 11}
 EXPECTED_PROOFS = {"S1": 1116, "S2A": 25732, "S2B": 2392, "S3": 163}
 WEAK_KINDS = {"move_single", "move_coupled_weak", "lemma1", "move_equal", "order"}
 STRICT_KINDS = {"triple_opt", "pos", "move_dom_strict", "move_coupled_strict"}
+EXPECTED_MANIFEST_SHA256 = "eca129e3820dfd4253968e2b66cce10749135000b19ddfefcac97125866ad7a7"
+EXPECTED_ARCHIVE_SHA256 = "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f"
 
 
 def sha256(path: Path) -> str:
@@ -116,7 +118,11 @@ def main():
     parser.add_argument("--archive", type=Path, default=Path("certificates_5m.jsonl.gz"))
     args = parser.parse_args()
 
-    print("1/3 Rebuilding canonical five-machine universe and checking manifest...", flush=True)
+    print("1/3 Checking exact source hashes and rebuilding canonical universe...", flush=True)
+    if sha256(args.manifest) != EXPECTED_MANIFEST_SHA256:
+        raise ValueError("Manifest SHA-256 mismatch; expected the committed LF-normalized source")
+    if sha256(args.archive) != EXPECTED_ARCHIVE_SHA256:
+        raise ValueError("Certificate archive SHA-256 mismatch")
     universe = [
         tuple(STATES[i] for i in indices)
         for indices in combinations_with_replacement(range(len(STATES)), 5)
