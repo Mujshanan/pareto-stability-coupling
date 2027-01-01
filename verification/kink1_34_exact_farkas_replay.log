@@ -1,0 +1,53 @@
+KINK-1 EXACT FARKAS REPLAY — 34 NON-COUNTEREXAMPLE RECORDS
+Date: 2027-01-01
+Repository: Mujshanan/pareto-stability-coupling
+PR: https://github.com/Mujshanan/pareto-stability-coupling/pull/1
+Source-bound branch: M3-46-kink_1-Pairs
+Source audit: kink1_46_pairs_exact_audit.json
+Source audit Git blob SHA-1: 34500575ae98c0d8460d2d7bad050888da83385d
+Payoff: H=(0,3,4,6,9,13)
+
+Classifications independently covered:
+- 22 INFEASIBLE_4STABLE
+- 12 REFUTED_234M_RESTRICTED
+- Total: 34 records across 14 distinct configurations
+- Separate 12 COUNTEREXAMPLE records remain verified by the prior exhaustive exact replacement checker.
+
+Proof package:
+- verification/kink1_34_exact_farkas_proof.json.gz.b64
+- Decoded JSON schema: kink1-34-4stability-farkas-branch-cover/1
+- Compressed JSON SHA-256: 074767898d237cd029194fa10c49915ee137be1d78956472473bd7db08926d50
+- Compressed bytes: 152,478
+- Uncompressed JSON bytes: 3,532,521
+- Exact checker: verification/replay_kink1_34_farkas_bundle.py (Python standard library only).
+
+GitHub Actions:
+- Workflow: Kink-1 exact Farkas replay (34 records)
+- Run: https://github.com/Mujshanan/pareto-stability-coupling/actions/runs/53197732998
+- Result: SUCCESS
+- Job: exact-farkas-replay
+- Python: 3.13
+- Tested commit: 18ba3cffd87fda9455b68d7b715a26ea84894c7d
+
+Exact run output:
+PASS: original audit Git blob and all 34 source records bound exactly
+PASS: all 34 opposing complementary-triple moves reconstructed
+PASS: every explicit four-machine blocker checked for state validity and both resource totals
+PASS: all 1,403 branch nodes have an exhaustive three-way avoidance split
+PASS: all 2,840 terminal rational Farkas contradictions verified
+
+Summary:
+- Source records: 34
+- Distinct configurations: 14
+- Proof nodes: 4,243
+- Branch nodes: 1,403
+- Terminal Farkas leaves: 2,840
+- Nonzero Farkas multipliers: 13,963
+- Maximum depth: 11
+- Status split: 22 INFEASIBLE_4STABLE / 12 REFUTED_234M_RESTRICTED
+
+Proof method:
+A hypothetical strictly positive weight vector with both recorded opposing triple gains positive is scaled so every weight and each of the two triple gains is at least one. At each branch, the proof supplies an explicitly feasible four-machine resource-preserving move with Pareto-positive weighted gains at the branch's rational point. Any stable vector must avoid that move through at least one of three exhaustive alternatives: d0.lambda <= -1, d1.lambda <= -1, or d0.lambda = d1.lambda = 0. Every terminal region is contradicted by an exact rational Farkas identity with nonnegative inequality multipliers and unrestricted equality multipliers.
+
+Trust boundary:
+This is an independently generated and exactly replayed branch-cover proof for the 34 source records. It does not reproduce the historical BnB/Motzkin search or the reported 7-13 node counts. It proves the listed classifications independently of those historical search counts. The 12 COUNTEREXAMPLE records are separate and were previously verified by exhaustive exact enumeration of all resource-preserving replacements for coalition sizes 1-4. No merge has been performed.

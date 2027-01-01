@@ -1,0 +1,25 @@
+Date: 2027-01-01
+Interpreter: Python 3.13.5
+Verifier: verify_kink1_4stability.py
+Verifier Git blob SHA: 59685e99e8a8ef75b7502ced5e56103ddf30c9c5
+Verifier raw SHA-256: 2f7c5ddec30910335dde833d5dd78d695a9acdc773f025a13ca350f53bec2635
+Full source audit artifact: kink1_46_pairs_exact_audit.json
+Full source audit Git blob SHA: 34500575ae98c0d8460d2d7bad050888da83385d
+Replay input: verification/kink1_counterexamples_12.json
+Replay input Git blob SHA: b86b2adff7fe5365641233730cf091421b8026c8
+Replay input SHA-256: 280f1caaf456dfbfe5a5e1ec302a0cde92a374888ac29cec74665a20d9e79c74
+Replay input bytes: 2,327
+Input provenance: the 12 records with status COUNTEREXAMPLE were selected from the full source JSON; only fields consumed by the verifier were retained. The projection is reproducible from the full JSON at its recorded Git blob SHA.
+Command: python verification/verify_kink1_4stability.py verification/kink1_counterexamples_12.json
+
+PASS: exact opposing gains and feasible complementary triple moves.
+  Counterexample records: 12
+  Distinct configurations: 6
+  Distinct configuration/weight pairs checked: 10
+PASS: exhaustive exact 4-stability for every distinct configuration/weight pair.
+  Coalition replacement assignments checked: 203,594.
+  Pareto-positive violations found: 0.
+
+Scope limitation:
+This replay verifies the 12 COUNTEREXAMPLE records only. It does not verify the 22 INFEASIBLE_4STABLE records or the 12 REFUTED_234M_RESTRICTED records. It does not alter the status of the baseline payoff H=(0,0,3,4,6,7).
+Exit code: 0

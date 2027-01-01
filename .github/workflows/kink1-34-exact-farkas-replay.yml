@@ -1,0 +1,40 @@
+name: Kink-1 exact Farkas replay (34 records)
+
+on:
+  push:
+    branches:
+      - M3-46-kink_1-Pairs
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "kink1_46_pairs_exact_audit.json"
+      - "verification/replay_kink1_34_farkas_bundle.py"
+      - "verification/kink1_34_exact_farkas_proof.json.gz.b64"
+      - ".github/workflows/kink1-34-exact-farkas-replay.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-farkas-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Decode compressed proof trees
+        run: |
+          base64 --decode verification/kink1_34_exact_farkas_proof.json.gz.b64 > "$RUNNER_TEMP/kink1_34_proof.json.gz"
+          gzip -t "$RUNNER_TEMP/kink1_34_proof.json.gz"
+      - name: Compile stdlib replay checker
+        run: python -m py_compile verification/replay_kink1_34_farkas_bundle.py
+      - name: Verify all 34 exact source-bound classifications
+        run: |
+          python verification/replay_kink1_34_farkas_bundle.py \
+            kink1_46_pairs_exact_audit.json \
+            "$RUNNER_TEMP/kink1_34_proof.json.gz"
