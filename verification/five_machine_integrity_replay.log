@@ -1,0 +1,20 @@
+Date: 2027-01-01
+Interpreter: Python 3.13.5
+Verifier: verification/verify_5m_archive_integrity.py
+Working-copy verifier SHA-256: ca90c536ba22a65f9bcff9a6976369e90e5e4aefa6bac9fdef63b04daf4558fb
+Manifest source SHA-256 (original CRLF): 3929c09eee54ffc8d6e18864a6f5d3654d47ee3f62f94f2736d5efddbcd50372
+Manifest committed LF-copy SHA-256: eca129e3820dfd4253968e2b66cce10749135000b19ddfefcac97125866ad7a7
+Certificate archive SHA-256: 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
+Command: python verify_5m_archive_integrity.py --manifest manifest_5m.normalized.csv --archive "certificates_5m.jsonl (1)(1).gz"
+
+PASS: 53,130 canonical configurations.
+PASS: archive/manifest bijection and category agreement.
+PASS: 29,403 exact Motzkin identities.
+PASS: branch counts S1=1,116; S2A=3,092; S2B=246; S3=11.
+PASS: proof counts S1=1,116; S2A=25,732; S2B=2,392; S3=163.
+PASS: maximum support=6; maximum coefficient=1,293.
+
+TRUST BOUNDARY:
+This verifier checks the canonical partition, manifest/archive mapping, row-side type classification, and exact linear identities. It does not independently prove semantic validity of every tagged inequality or soundness/completeness of the generator/search procedure.
+
+Elapsed wall time: 1.98 s; exit code: 0
