@@ -6,7 +6,7 @@
 - Payoff: \(H=(0,0,3,4,6,7)\).
 - Unordered configurations: \(\binom{21+5-1}{5}=\binom{25}{5}=53,130\).
 
-## Reported archive partition
+## Archive partition
 
 | Certificate class | Configurations |
 |---|---:|
@@ -17,29 +17,50 @@
 | MOTZKIN | 4,266 |
 | **Total** | **53,130** |
 
-## Reported certificate audit
+## Independently replayed archive-integrity audit
 
-- 29,403 stored exact Motzkin proof objects.
-- 4,465 branch records across stages S1, S2A, S2B, and S3.
-- Maximum support: 6.
-- Maximum integer coefficient: 1,293.
-- The former 1,103-proof discrepancy was reconciled: these were partial Stage 2A attempts not serialized when 246 branches proceeded to complete Stage 2B refutations.
-- The reported standalone verifier and independent semantic audit passed all 53,130 configurations, with all 29,403 stored Motzkin identities checked in exact arithmetic.
+The source files were retrieved from the research Library and audited in the current session. The new repository verifier at verification/verify_5m_archive_integrity.py independently:
 
-## Scope
+- regenerated the full lexicographic universe of 53,130 unordered five-machine multisets;
+- checked every manifest index-to-multiset mapping;
+- checked every archive index-to-multiset mapping and category against the manifest;
+- rejected duplicate or missing indices;
+- checked all 29,403 stored Motzkin vector identities exactly over the integers;
+- checked 4,465 branch records and their stage counts;
+- checked all 29,403 proof-object counts by stage;
+- checked positive integer multipliers, row-vector dimensions, weak/strict row-side tags, maximum support 6, and maximum coefficient 1,293.
 
-The finite theorem is the five-machine disjoint-triple local-to-global stability implication for the declared state set and payoff. It does not establish the stronger single-reallocation Recovery Lemma or an arbitrary-n theorem.
+Reported/replayed counts:
 
-## Reproducibility state in this repository
+| Stage | Branches | Stored proof objects |
+|---|---:|---:|
+| S1 | 1,116 | 1,116 |
+| S2A | 3,092 | 25,732 |
+| S2B | 246 | 2,392 |
+| S3 | 11 | 163 |
+| **Total** | **4,465** | **29,403** |
 
-**Summary transferred; source artifacts not yet imported.** This repository does not yet contain the five-machine manifest, archive, verifier source, raw logs, or checksums. A fresh clone cannot reproduce the reported PASS from this directory alone.
+The old 1,103-proof discrepancy is reconciled: these were partial Stage 2A attempts not serialized when 246 branches proceeded to complete Stage 2B refutations.
 
-Required imports:
+### Trust boundary
 
-- manifest_5m.csv
-- certificates_5m.jsonl.gz
-- verify_5m_package.py
-- independent_semantic_audit.py
-- exact SHA-256 manifest and raw verification logs
+This replay establishes archive/manifest consistency and the exact arithmetic identities of the stored Motzkin combinations. It does **not** independently establish that every metadata tag is a semantically valid inequality for the underlying model, nor does it reproduce the full generator/search completeness proof. A separate semantic audit is required for those obligations.
 
-Until these are committed and replayed from a clean checkout, treat the recorded result as a reported external audit, not a repository-local reproducibility result.
+## Exact source artifact hashes
+
+These hashes identify the two source artifacts retrieved and checked. The files are not yet copied into this Git repository; retain the original source files when publishing a fully self-contained release.
+
+| Source file | Bytes | SHA-256 |
+|---|---:|---|
+| manifest_5m.csv | 3,131,280 | 3929c09eee54ffc8d6e18864a6f5d3654d47ee3f62f94f2736d5efddbcd50372 |
+| certificates_5m.jsonl.gz | 879,232 | 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f |
+
+The Library archive appeared with a duplicate-safe filename. Its bytes were checked under that filename; the canonical filename above is the intended release name.
+
+## Reproducibility command
+
+Place the exact source files in the same directory and run:
+
+    python verification/verify_5m_archive_integrity.py --manifest path/to/manifest_5m.csv --archive path/to/certificates_5m.jsonl.gz
+
+The archive is not yet committed here, so a fresh clone still requires those source artifacts before it can replay the audit.
