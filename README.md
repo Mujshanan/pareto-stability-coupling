@@ -39,7 +39,7 @@ for the declared finite machine model. The exact operational definition of the t
 - **Five machines:** 53,130 unordered configurations; 29,403 stored Motzkin proof objects; reported independent semantic audit closure.
 - **Six machines:** 230,230 unordered configurations; 153,263 integer Motzkin certificates; 949,673 expanded OPT[M] pairs reported fully covered by the exact certificate archive.
 
-These are historical audit results reported in the research record. The five-machine canonical manifest and an additional exact integrity verifier are now committed. The five-machine compressed certificate archive is still absent. The six-machine archives and manifest are also absent; only the verifier source and result ledger are committed. The result summaries therefore do not yet make a fresh clone fully reproducible.
+These are historical audit results reported in the research record. The five-machine canonical manifest, exact integrity verifier, semantic verifier, and raw semantic replay log are now committed. The five-machine compressed certificate archive is still absent. The six-machine archives and manifest are also absent; only the verifier source and result ledger are committed. The result summaries therefore do not yet make a fresh clone fully reproducible.
 
 ## Important non-claim
 
@@ -48,6 +48,7 @@ The finite disjoint-triple stability implication is not the stronger single-real
 ## Repository map
 
 - [Mathematical model](theory/model.md)
+- [Threshold / exchange-graph interpretation](theory/threshold-exchange-graph-interpretation.md) (conjectural structural reading; separate from the proof)
 - [Four NP cases](cases/README.md)
 - [Combined formulation](combined/README.md)
 - [Five-machine result](finite-results/five-machine/README.md) (manifest imported; compressed proof archive pending)
