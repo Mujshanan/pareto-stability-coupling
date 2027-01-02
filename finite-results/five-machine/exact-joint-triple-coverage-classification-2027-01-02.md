@@ -27,7 +27,7 @@ The exact witness manifest gives one positive integer weight ray for each of 378
 Exact replay: **PASS**, 378 witnesses, 380,603 candidate moves checked, zero failures.
 
 Manifest SHA-256: `1c424aa85ade3a334ef24e96550c5276016ed55414e1f73cbe6f5efb8c36608a`.
-Verifier SHA-256: `6a29c10bca80fea65777ee8d8ca7f98692b3a075afa83112f01d6ef24ebc9a49`.
+Witness verifier Git blob ID: `3d469ae80a94dfc18323987847feba7a8d6a5928`.
 
 ## The 8 family-covered records: exact Farkas certificates
 
@@ -43,7 +43,20 @@ The certificate supplies exact nonnegative rational multipliers (y) such that (y
 The certificates use only four or five nonzero multipliers each. Independent exact replay rebuilt 8,227 candidates, 786 distinct forced gain vectors, and 955 constraint rows; all eight rational identities passed.
 
 Certificate SHA-256: `fd1a9f095b0abeb12c96b282e3803985c3e74f23c619af735ede17338439c75b`.
-Verifier SHA-256: `f8edf084471d34233e39b041f59cfe57419519ad5096d6a82cdbfd6384b4a995`.
+Farkas verifier Git blob ID: `367312df08b9c18867ae7f3c863f5d3a4d0dc770`.
+
+## Disjoint partition replay
+
+The complete partition manifest is `complete_630_three_machine_partition_manifest.json`. Run:
+
+```bash
+python verify_630_three_machine_partition.py \
+  --archive certificates_5m.jsonl.gz \
+  --manifest complete_630_three_machine_partition_manifest.json \
+  --output complete_630_partition_replay.json
+```
+
+Exact replay: **PASS**; 630 archived records, four disjoint classes, zero overlaps, and the union equals the pairwise-feasible set.
 
 ## Scope boundary
 
