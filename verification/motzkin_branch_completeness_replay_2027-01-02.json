@@ -1,0 +1,10 @@
+{
+  "status":"PASS",
+  "archive_sha256":"92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "motzkin_records":4266,
+  "stored_branches":4465,
+  "branch_order_sets_exactly_match":true,
+  "records_by_branch_count":{"1":4118,"2":104,"3":37,"4":7},
+  "canonical_rule":"Incomparable payoff vectors are tied; strict componentwise dominance orders the weight classes; identical machine states are quotiented by increasing canonical index; all linear extensions are enumerated.",
+  "scope_limit":"This validates the stored canonical branch-order list under the reconstructed Lemma-1 cone and identical-state symmetry rule. It does not recover the original exporter source or by itself prove the global theorem."
+}
