@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "stable_weight_witnesses": 378,
+  "four_machine_candidates_checked_at_witnesses": 3050827,
+  "full_630_record_four_machine_candidate_universe": 5262195,
+  "pareto_improving_four_machine_moves_at_witnesses": 0,
+  "maximum_proven_int64_dot_bound": 79511040,
+  "integer_arithmetic": "NumPy int64 dot products; overflow excluded by checked bound 7*sum(weights) < 2^63.",
+  "claim": "Each of the 378 stable-weight records has a strictly admissible weight with no Pareto-improving move of support size three or four.",
+  "scope_limit": "This does not establish stability against five-machine moves or at every positive weight."
+}
