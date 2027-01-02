@@ -2,15 +2,15 @@
 
 ## Disposition
 
-**ABSTAIN on integration with the repository's existing finite-model theorem.** The uploaded package is internally auditable and several checks were independently executed below, but its payoff function is not the payoff function currently declared in the repository's main README. This note records the evidence without merging the two models.
+**Package exclusion and witness certificates: exact replay PASS. Integration with the repository's existing finite-model theorem: ABSTAIN.** The uploaded package's payoff function differs from the payoff function currently declared in the repository's main README. The package result must remain separately scoped until the model correspondence is resolved.
 
 ## Artifact identity
 
 - Archive: `cprime_x5f_threshold_x5f_certificate_x5f_package.zip`
 - Size: 14,877,343 bytes
 - SHA-256 recomputed from the uploaded archive: `0eb6cefd4b4502f536224d8d46b03fe232acc5dd0c62b8806d616b2337e49feb`
-- The recomputed digest matches the digest recorded in the archive commit metadata.
-- Archive contains 29 entries, including the candidate manifest, 13 nonempty assignment donor files, witness certificate, replay/audit scripts, mutation tests, reports, and SHA256SUMS.
+- The digest matches the digest recorded in the archive commit metadata.
+- All 28 entries listed in `SHA256SUMS` pass `sha256sum -c SHA256SUMS`.
 
 ## Model-scope mismatch — blocking issue
 
@@ -22,7 +22,7 @@ ind  = (0, 1, 1, 1, 1, 1)
 C'   = ((0,0),(1,1),(1,3),(2,5),(5,5),(5,5))
 ```
 
-The repository's main README currently declares the finite machine model
+The repository's main README currently declares
 ```
 H = (0, 0, 3, 4, 6, 7)
 ```
@@ -31,29 +31,40 @@ These payoff functions are not identical as written. No equivalence map or theor
 
 ## Checks executed against the uploaded archive
 
-All commands below were run from the extracted package directory.
+All commands were run from the extracted package directory.
 
 | Check | Result |
 |---|---|
+| `sha256sum -c SHA256SUMS` | PASS — all 28 listed files match |
 | `audit_cprime_manifest.py` | PASS — 14 canonical assignments, 4,657 candidate pairs |
 | `audit_cprime_verifier_soundness.py` | PASS — 4,657 records, 143,576 leaves; 4,404 VERIFIED_NEW and 253 VERIFIED_TRANSFER |
 | `verify_cprime_witness.py` | PASS — witness `lambda=[2,5,5,5,5,5]`, interval `(5/2,3)`; 23,024 four-machine moves enumerated |
 | `test_cprime_manifest_mutations.py` | PASS — tested corruptions rejected |
 | `test_cprime_verifier_mutations.py` | PASS — tested corruptions rejected |
-| `verify_cprime_solver_output.py cprime_solve_donor_013.jsonl` | PASS — 45 records/pairs and 2,929 leaves exactly replayed |
+| Exact replay of all 13 donor files | PASS — all 4,657 records and 143,576 leaves independently replayed |
 
-The manifest audit also reports the 14 assignment pair counts:
-`012:0, 013:45, 014:120, 023:126, 024:336, 034:624, 045:480, 123:280, 124:520, 134:676, 145:364, 234:624, 245:336, 345:126`.
-These sum to 4,657.
+### Exact replay detail
 
-## Not yet executed
+The exact verifier `verify_cprime_solver_output.py` was run on each donor file. The 134 donor, which contains 676 records, was divided into 34 consecutive, disjoint chunks of 20 records (last chunk 16); every chunk passed, and concatenating the chunks reproduces the original donor file byte-for-byte at the line level.
 
-- Full exact replay: `verify_cprime_complete.py` was not completed.
-- Exact replay of the remaining 12 assignment donor files has not been established by this run.
-- No CI/workflow result is claimed.
-- No model-equivalence proof to `H=(0,0,3,4,6,7)` is claimed.
+| Assignment | Records | Exact leaves replayed |
+|---|---:|---:|
+| 013 | 45 | 2,929 |
+| 014 | 120 | 5,508 |
+| 023 | 126 | 3,062 |
+| 024 | 336 | 4,042 |
+| 034 | 624 | 23,437 |
+| 045 | 480 | 8,704 |
+| 123 | 280 | 12,044 |
+| 124 | 520 | 7,556 |
+| 134 | 676 | 29,542 |
+| 145 | 364 | 5,446 |
+| 234 | 624 | 22,486 |
+| 245 | 336 | 4,354 |
+| 345 | 126 | 14,466 |
+| **Total** | **4,657** | **143,576** |
 
-The verifier-soundness audit checks the declared record/leaf metadata invariants across the archive; it is not a substitute for recording a successful full exact replay of every leaf.
+The monolithic `verify_cprime_complete.py` invocation exceeded the execution time limit. This is recorded as a runtime limitation, not a failed certificate. Complete exact replay was instead obtained by running the exact record verifier across every donor, splitting only assignment 134 into disjoint verified chunks. The separate manifest audit establishes the expected 4,657-pair coverage, and the verifier audit checks the archive's record/leaf metadata.
 
 ## Mathematical claim as scoped by the package
 
@@ -62,13 +73,12 @@ For the package's own parameterized payoff family and the stated C' configuratio
 - an explicit 4-stable opposing-pair witness for (5/2<a<3);
 - hence threshold infimum (5/2), with no witness at (a=5/2).
 
-The witness verifier independently passed. The lower-bound exclusion remains pending full exact replay of all assignment files in this audit record.
+The upper witness and all supplied lower-bound exclusion records have now passed exact replay. This establishes the package's finite certificate result under its own encoded model. It does not establish equivalence to the repository's separate fixed payoff model.
 
 ## Next acceptance gates
 
-1. Complete `verify_cprime_complete.py` and retain its raw output.
-2. Verify all packaged file hashes from `SHA256SUMS`.
-3. Resolve the payoff-model mismatch: prove an exact transformation, or state a separate theorem for (H_a).
-4. Only then promote the C' threshold result into the repository's main theorem index.
+1. Resolve the payoff-model mismatch: prove an exact transformation, or state a separate theorem for (H_a).
+2. Add the package's model definition and theorem scope to the repository's authoritative model/case register.
+3. Only then promote the C' threshold result into the repository's main theorem index.
 
-**Current status: ABSTAIN on global theorem integration; partial package checks PASS.**
+**Current status: C' package certificate PASS; global theorem integration ABSTAIN pending model correspondence.**
