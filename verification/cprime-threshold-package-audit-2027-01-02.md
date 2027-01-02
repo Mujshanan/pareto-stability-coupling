@@ -85,6 +85,8 @@ The monolithic `verify_cprime_complete.py` invocation exceeded the execution tim
 
 ## Mathematical claim as scoped by the package
 
+The repository now records this as a separate model and theorem scope in [the parameterized C' model note](../theory/cprime-parameterized-model.md). The fixed-payoff model in `theory/model.md` remains unchanged.
+
 For the package's own parameterized payoff family and the stated C' configuration, the package claims:
 - no 4-stable opposing pair for (1\le a\le5/2);
 - an explicit 4-stable opposing-pair witness for (5/2<a<3);
@@ -94,8 +96,8 @@ The upper witness and all supplied lower-bound exclusion records have now passed
 
 ## Next acceptance gates
 
-1. Resolve the payoff-model mismatch: prove an exact transformation, or state a separate theorem for (H_a).
-2. Add the package's model definition and theorem scope to the repository's authoritative model/case register.
-3. Only then promote the C' threshold result into the repository's main theorem index.
+1. **Completed:** state the package's model definition and theorem scope in a separate repository note; do not alter the fixed-payoff model.
+2. If a result for the fixed payoff is desired, prove an exact model correspondence or solve that payoff model independently.
+3. Keep the C' threshold result indexed as a separate parameterized-model theorem; do not promote it as a theorem about the fixed payoff.
 
-**Current status: C' package certificate PASS; global theorem integration ABSTAIN pending model correspondence.**
+**Current status: C' package certificate PASS; separate H_a theorem recorded; transfer to the fixed-payoff model ABSTAIN.**
