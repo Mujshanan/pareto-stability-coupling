@@ -13,43 +13,29 @@ The 630 pairwise-feasible five-machine records now have a disjoint classificatio
 
 ## The 378 stable-weight witnesses
 
-The exact witness manifest supplies one positive integer weight ray for each of 378 records. The verifier checks strict admissibility and enumerates every ordered resource-preserving triple replacement on all ten supports.
+The exact witness manifest supplies one positive integer weight ray for each of 378 records. The verifier checks strict admissibility and enumerates every resource-preserving triple replacement on all ten supports.
 
 Exact replay: **PASS**, 378 witnesses, 380,603 candidate moves checked, zero failures.
 
-Manifest SHA-256: `1c424aa85ade3a334ef24e96550c5276016ed55414e1f73cbe6f5efb8c36608a`.
-
-Witness verifier Git blob ID: `3d469ae80a94dfc18323987847feba7a8d6a5928`.
-
 ## The 8 family-coverage certificates
 
-For each record, enumerate all triple moves with one gain coordinate identically zero. If a positive weight had no improving move, every corresponding nonzero gain vector (g) would satisfy (gcdotlambdale0).
+For each of the eight records, enumerate all triple replacements with one gain coordinate identically zero and the other gain vector nonzero. If a positive weight had no improving move, every such forced gain vector would satisfy (gcdotlambdale0). Exact nonnegative Farkas multipliers combine those inequalities and valid pair-domain inequalities to produce either (sum_ilambda_ile0), contradicting normalization, or (lambda_0le0), contradicting strict positivity.
 
-Let (Alambdale0) collect nonnegative-weight constraints, closed pairwise-ratio inequalities, and the forced gain vectors. Exact nonnegative rational multipliers (y) satisfy (y^T A=t^T):
-- Seven records have (t=(1,1,1,1,1)), contradicting (sum_ilambda_i=1).
-- Record 41004 has (t=(1,0,0,0,0)), contradicting strict positivity (lambda_0>0).
-
-Independent exact replay rebuilt 8,227 candidate moves, 786 distinct forced gain vectors, and 955 constraint rows; all eight rational identities passed.
-
-Certificate SHA-256: `fd1a9f095b0abeb12c96b282e3803985c3e74f23c619af735ede17338439c75b`.
-
-Farkas verifier Git blob ID: `367312df08b9c18867ae7f3c863f5d3a4d0dc770`.
+The independent checker rebuilds all forced gain vectors and constraint rows from the archive and verifies all eight rational identities:
+- 8 records; 8 exact identities.
+- 8,227 triple replacements enumerated.
+- 786 unique forced gain vectors.
+- 955 constraint rows rebuilt.
+- 61 exact pairwise-polytope vertices and 51,322 active sets reconstructed.
+- Strict positive-domain nonemptiness independently witnessed for all eight records.
+- Zero failures.
 
 ## Partition replay
 
-The partition manifest is `complete_630_three_machine_partition_manifest.json`. Run:
+The disjoint class manifest is `complete_630_three_machine_partition_manifest.json`. The checker confirms four disjoint classes, 630 archived `UNIV_3` records, zero overlaps, and equality with the pairwise-feasible set.
 
-```bash
-python verify_630_three_machine_partition.py \
-  --archive certificates_5m.jsonl.gz \
-  --manifest complete_630_three_machine_partition_manifest.json \
-  --output complete_630_partition_replay.json
-```
+## Interpretation
 
-Exact replay: **PASS**; 630 archived records, four disjoint classes, zero overlaps, and the union equals the pairwise-feasible set.
-
-## Interpretation and scope
-
-The triple-move family covers the entire positive-weight domain on 252 records (244 by one move, 8 by a family), and does not cover the entire domain on 378 records. The 378 witnesses establish existence of a non-improving weight, not stability at every weight.
+The triple-move family covers the entire positive-weight domain on **252 records** (244 by a single move, 8 by a family), and does not cover the entire domain on **378 records**. The 378 witnesses prove existence of a non-improving weight; they do not prove stability at every weight.
 
 This classification is complete for the declared three-machine replacement universe on the 630 pairwise-feasible records. It does not cover four-machine moves, establish archive exporter completeness, or transfer the finite result to a global theorem.
