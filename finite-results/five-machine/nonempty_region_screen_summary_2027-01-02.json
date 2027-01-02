@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "scope": "Exploratory floating-point LP screen of distinct ordered gain-vector pairs for all 427 target records. Not an exact feasibility classification.",
+  "records": 427,
+  "declared_nonidentity_candidate_moves": 435206,
+  "distinct_nonidentity_gain_pairs": 340943,
+  "lp_screen_positive_distinct_gain_pairs": 195345,
+  "lp_screen_nonpositive_or_unresolved_distinct_gain_pairs": 145598,
+  "lp_screen_positive_fraction": 0.5729550100749978,
+  "records_with_nonidentity_zero_gain_predicate": 21,
+  "per_record_positive_fraction_min_median_max": [0.24320987654320989, 0.6066790352504638, 0.9059701492537313],
+  "per_record_positive_unique_regions_min_median_max": [27, 497, 947],
+  "sampled_exact_witness_validation": {
+    "records_sampled": 20,
+    "predicates_sampled": 80,
+    "passed": 80,
+    "method": "LP points rationalized with denominator <= 1000000; exact Fraction checks against exact pairwise strict/weak constraints, lambda normalization, both nonnegative gains, and strictly positive total gain."
+  },
+  "numerical_method": "SciPy HiGHS floating-point LP with a shared epsilon for strict inequalities. Each distinct gain pair tested once per record. Positive screen results are candidate witnesses; zero/failed results are not exact infeasibility certificates.",
+  "limitations": [
+    "No exact rational witness has been retained/checked for every positive screen result.",
+    "No exact Farkas certificate has been generated for screen-negative predicates.",
+    "The 195345 count is a numerical screen count, not an exact nonempty-region count.",
+    "This counts individual nonempty-region candidates only; it does not solve union coverage.",
+    "The search is restricted to the declared three-machine candidate universe."
+  ]
+}
