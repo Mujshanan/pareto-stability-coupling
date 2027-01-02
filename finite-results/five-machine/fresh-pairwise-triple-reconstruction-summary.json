@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "scope": "Fresh reconstruction; not a replay of the missing historical script/checkpoint.",
+  "pairwise": {
+    "input": 2636,
+    "empty_ratio": 1523,
+    "cycle_inconsistent": 483,
+    "feasible": 630
+  },
+  "stored_triple": {
+    "verified_blocker_records": 203,
+    "exact_vertices": 385,
+    "active_sets": 1129898,
+    "remaining": 427
+  },
+  "fresh_alternative_triples": {
+    "target_records": 427,
+    "candidate_universe": "all ten labelled supports; all ordered resource-preserving replacement triples from S^3; identity excluded",
+    "candidates": 435206,
+    "verified_blocker_records": 41,
+    "verified_blocker_moves": 286,
+    "exact_vertices": 176,
+    "active_sets": 232956,
+    "candidates_on_blocker_records": 46376,
+    "record_indices": [
+      997,
+      3867,
+      5613,
+      5976,
+      6627,
+      6792,
+      7105,
+      7107,
+      20037,
+      21783,
+      22146,
+      22797,
+      22962,
+      23275,
+      23277,
+      28737,
+      32118,
+      32199,
+      32279,
+      32282,
+      32283,
+      32976,
+      33627,
+      33792,
+      34105,
+      34107,
+      37008,
+      37209,
+      37289,
+      37292,
+      37293,
+      37668,
+      37981,
+      37983,
+      39672,
+      39674,
+      39677,
+      51650,
+      51695,
+      51703,
+      51822
+    ]
+  },
+  "historical_counts": {
+    "uniform_candidates": 332285,
+    "uniform_blockers": 29,
+    "strict_processed": "42/398",
+    "strict_candidates": 9587,
+    "zero_face_candidates": 1937,
+    "strict_additional_blockers": 1,
+    "status": "NOT REPRODUCED; different candidate universe"
+  },
+  "limitations": [
+    "The 41 blockers are sufficient closed-cone certificates; open endpoints can make this test conservative.",
+    "The 386 remaining records are not certified stable.",
+    "Four-machine moves, exporter completeness, and global theorem transfer remain open."
+  ]
+}
