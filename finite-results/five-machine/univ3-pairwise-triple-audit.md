@@ -36,9 +36,9 @@ The directed cycle \(2\to4\to3\to2\) has multiplier product \(1/2\), impossible 
 
 All 2,636 stored \`Q,y\` entries were checked to have three distinct valid machine indices, valid replacement states, a nonidentity move, and exact preservation of both aggregate resource totals.
 
-Among the 630 records surviving pairwise compatibility, **203** stored triple moves are certified Pareto blockers for every strictly positive admissible weight vector. There are two exact proof forms:
+Among the 630 records surviving pairwise compatibility, **207** feasible triple moves are certified Pareto blockers for every strictly positive admissible weight vector. There are two exact proof forms:
 
-- **165 uniform-sum cases:** dual certificates prove \(g_0\ge0\), \(g_1\ge0\), and \(g_0+g_1\ge\nu>0\) on the closed pairwise-feasible normalized weight polytope.
+- **169 uniform-sum cases:** (165 archived moves plus four additional feasible replacements found by searching beyond the archived move) dual certificates prove \(g_0\ge0\), \(g_1\ge0\), and \(g_0+g_1\ge\nu>0\) on the closed pairwise-feasible normalized weight polytope.
 - **38 strict-interior cases:** dual certificates prove \(g_0,g_1\ge0\) on the closed polytope. A further exact dual proves that on the zero-sum face, the largest possible minimum machine weight is at most zero. An exact positive-weight witness proves the pairwise-feasible domain itself contains strictly positive weights. Thus no strictly positive admissible weight has zero total gain, so \(g_0+g_1>0\) for every admissible weight.
 
 Both cases establish the full Pareto cone, and each rules out 4-stability for that record.
@@ -57,7 +57,7 @@ The pairwise constraints force \(\lambda_2=\lambda_3=\lambda_4\), and \(\lambda_
 (0,-\lambda_2-\lambda_3+3\lambda_4)=(0,\lambda_4)\succeq(0,1/5).
 \]
 
-For the 165 uniform-sum cases, the report stores three exact rational dual decompositions:
+For the 169 uniform-sum cases, the report stores three exact rational dual decompositions:
 \[
 d^c=A^{\mathsf T}\mu_c+\nu_c\mathbf1+s_c,\qquad c\in\{0,1,0+1\},
 \]
@@ -69,10 +69,10 @@ For each of the 38 strict-interior cases, the report stores two duals for \(d^0,
 |---|---:|
 | Excluded by empty pairwise ratio set | 1,523 |
 | Excluded by contradictory pairwise cycle | 483 |
-| Excluded by an exact stored-triple blocker | 203 |
-| Not eliminated by these tests | 427 |
+| Excluded by an exact three-machine blocker | 207 |
+| Not eliminated by these tests | 423 |
 
-The remaining 427 are **not** certified stable; other triple- or four-machine moves may block them. The 2,209 exclusions are exact under the repository's at-most-four-machine stability definition. The full \`UNIV_3\` classifier/exporter semantics and global five-machine theorem remain open.
+The remaining 423 are **not** certified stable; other triple- or four-machine moves may block them. The 2,213 exclusions are exact under the repository's at-most-four-machine stability definition. The full \`UNIV_3\` classifier/exporter semantics and global five-machine theorem remain open.
 
 ## Artifact identity and trust boundary
 
@@ -82,15 +82,31 @@ The source archive used for this audit has SHA-256:
 
 The exact blocker report has SHA-256:
 
-\`a53e192c2270393f0339dc7a58c05197c90419affb73b2cb0ac3504c8f0a259e\`
+\`070faf93bdb13af6a66bf4dcd088691f5734cb27664541bb8657c4ed142700f1\`
 
 The joint pairwise-feasibility report has SHA-256:
 
 \`f9b6336106eb954ee4c851cd5106d8673b81cb244c085e77448dd95457e9790a\`
 
-A replay bundle containing the exact source archive and verifier scripts was run successfully without SciPy. It verifies the archive hash, all 2,636 resource-valid stored moves, the 1,523 empty-pair exclusions, the 483 contradictory-cycle exclusions, the 630 jointly feasible records, and all 203 exact Pareto-blocker certificates, including 38 strict-interior zero-face proofs.
+A replay bundle containing the exact source archive and verifier scripts was run successfully without SciPy. Its SHA-256 is 0e776cf7e1b7fa864b2a91489c566a06679e98d797c6f8d6f87b5e2c0bcd7aa3. It verifies the archive hash, all 2,636 resource-valid stored moves, the 1,523 empty-pair exclusions, the 483 contradictory-cycle exclusions, the 630 jointly feasible records, and all 207 exact Pareto-blocker certificates, including 38 strict-interior zero-face proofs and four alternative feasible three-machine replacements.
 
 **Repository limitation:** the compressed archive and replay package are not added by this documentation-only change. A fresh clone still needs the exact source archive before it can reproduce these counts. This audit also does not recover the original \`UNIV_3\` exporter or prove completeness of its search.
 
 
 A strict-interior example is record \`idx=6840\`: the zero-sum face contains the boundary weight \(\lambda=(0,0,0,0,1)\), but the exact dual proves no zero-sum feasible weight can have all components positive. The pairwise-feasible domain contains the strictly positive witness \(\lambda=(1/5,1/5,1/5,1/5,1/5)\); hence the stored triple move has positive total gain at every strictly positive admissible weight.
+
+
+### Four additional feasible triple replacements
+
+The four alternative moves below were found beyond each record's archived Q,y candidate. Their feasibility and the three exact dual identities were independently replayed against the archived configuration. The exact lower bounds on (g0,g1,g0+g1) are:
+
+| Record | Support | Replacement states | Resource totals | Lower bounds |
+|---|---|---|---|---|
+| 997 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (1/4,0,1/4) |
+| 3867 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (1/4,0,1/4) |
+| 5613 | (2,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
+| 5976 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
+
+For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). The alternative replacement on machines (2,3,4) preserves both resource totals (5,11) and has gain vectors d0=(0,0,0,0,1), d1=(0,0,-1,0,1). Its three exact duals prove the full Pareto cone for every admissible positive weight vector.
+
+The independent four-record replay is included as univ3_new_triple_blockers_four_verified.json. The combined standard-library replay checks these four again as part of all 207 certificates. Combined report SHA-256: 070faf93bdb13af6a66bf4dcd088691f5734cb27664541bb8657c4ed142700f1. Combined replay SHA-256: 06d40807459be10672113d976767acc4fd6bc3caa0e680554618807faaa3c371.
