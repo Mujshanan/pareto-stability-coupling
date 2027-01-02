@@ -24,7 +24,7 @@ The independent checker enumerates every resource-preserving triple replacement 
 
 ## Eight family-coverage certificates
 
-For each of the eight records, enumerate all triple replacements with one gain coordinate identically zero and the other gain vector nonzero. If a positive weight had no improving move, every such forced gain vector would satisfy (gcdotlambdale0). Exact nonnegative Farkas multipliers combine those inequalities and valid pair-domain inequalities to produce either (sum_ilambda_ile0), contradicting normalization, or (lambda_0le0), contradicting strict positivity.
+For each of the eight records, enumerate all triple replacements with one gain coordinate identically zero and the other gain vector nonzero. If a positive weight had no improving move, every such forced gain vector would satisfy `g dot lambda <= 0`. Exact nonnegative Farkas multipliers combine those inequalities and valid pair-domain inequalities to produce either `sum(lambda_i) <= 0`, contradicting normalization, or `lambda_0 <= 0`, contradicting strict positivity.
 
 The independent checker rebuilds all forced gain vectors and constraint rows from the archive and verifies all eight rational Farkas identities:
 - 8 records.
@@ -33,6 +33,10 @@ The independent checker rebuilds all forced gain vectors and constraint rows fro
 - 955 constraint rows rebuilt.
 - 8,227 triple replacements enumerated.
 - Zero failures.
+
+## Partition replay
+
+`verify_630_three_machine_partition.py` checks that the four classes are pairwise disjoint, contain exactly 630 records in total, and bind to archived `UNIV_3` records. The mathematical evidence for the classes is provided by the separate exact active-set, stable-weight, and Farkas checkers.
 
 ## Interpretation
 
