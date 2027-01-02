@@ -125,3 +125,14 @@ This verifies the reconstructed implication for the archived finite model. It do
 - 3,412 dual-certificate replay SHA-256: `8650c226436059cf0207d78e307436902f3232d34f1d514be7ae18f089daab85`
 - Combined finite-archive theorem-result JSON SHA-256: `c1aae4d1fc342ecec468891fb441857743d55e06d6d7abe2cd6dcb733f17bbad`
 - Updated replay bundle SHA-256: `a3836fdef93b651ecdbb73fe5bf732b951bc1a234e100533e45c1ab46402a283`
+
+
+## Exact uniform blocker on the 30 selected opposing-pair cells
+
+A separate standard-library exact vertex replay constructs, for each of the 30 stored opposing-pair witnesses, the closed pairwise-feasible weight polytope intersected with the two nonnegative triple-gain halfspaces. It enumerates every vertex of that cell and finds a three-machine Pareto blocker that is one of the two selected opposing triple moves themselves. The blocker has both coordinate gains nonnegative at every cell vertex and total gain nonnegative at every vertex, with strictly positive total gain at at least one vertex. Since the averaged-vertex point is strictly positive and lies in the relative interior, the selected move is Pareto-positive throughout the strictly-positive opposing cell.
+
+This strengthens the 30 witness checks to a full-cell statement for those **30 selected pairs only**. It does not cover the other candidate pairs in the same 30 configurations. Across the 41 configurations with both coordinate-move candidate families, there are 37,421 A×B candidate-pair combinations in total; the 3,412 dual certificates exhaust the 11 configurations with no common-positive pair, while the remaining 34,009 combinations in the 30 configurations have not been exhaustively covered.
+
+- Exact selected-cell replay script SHA-256: `e7cc1c2efac9e1a6f5fd5531d79a20663c5cedfa00adac98f35242f651d62dd4`
+- Exact selected-cell report SHA-256: `658b79aa3634aaa655c5866ce78e59fd2a6387c52246737ecd20b739757f572b`
+- Portable bundle SHA-256: `d4ee731c856e0636b171e90208d51eb7da7fa9c519262a253941c7ae3116a56f`
