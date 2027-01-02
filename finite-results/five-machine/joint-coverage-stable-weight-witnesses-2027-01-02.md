@@ -1,44 +1,50 @@
-# Joint triple-move coverage: exact stable-weight witnesses
+# Exact joint-coverage classification for the 630 pairwise-feasible records
 
 Archive SHA-256: `92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f`.
 
-For each of the 386 pairwise-feasible records with no uniform single-move blocker, an exact rational weight was sought at which **no** move in the full declared three-machine replacement universe is Pareto-improving.
+The previous open question was whether different triple moves could jointly cover the feasible positive-weight domain even when no single move blocks the entire domain. The result is now classified for every one of the 630 pairwise-feasible archive records.
 
-## Result
+## Complete partition
 
-- 319 records: the exact average of the pairwise-polytope vertices is already a stable weight.
-- 29 more records: exact rational convex combinations of vertices found by deterministic search are stable weights.
-- **348 records total** have exact stable-weight witnesses.
-- **38 records remain unresolved** by this witness search.
-- The 41 records with uniform blockers are separate: one move blocks every feasible positive weight on each.
+| Class | Records | Meaning |
+|---|---:|---|
+| Archived stored-move blockers | 203 | One archived triple move blocks every feasible positive weight. |
+| Fresh uniform blockers | 41 | One alternative triple move blocks every feasible positive weight. |
+| Stable-weight witnesses | 378 | An exact admissible positive weight exists where no move in the declared triple universe improves. |
+| Family-covered records | 8 | No stable positive weight exists; a family of moves covers the entire domain. |
+| **Total** | **630** | Complete partition of the pairwise-feasible records. |
 
-The witness verifier checks strict positivity and every open pairwise-ratio endpoint, then enumerates all ten supports and every ordered resource-preserving replacement triple. It uses integer/rational arithmetic throughout.
+Thus the triple-move family covers the whole positive-weight domain on **252 records** (244 by a single uniform blocker, 8 by a family), while it does not cover the whole domain on **378 records**.
 
-## Independent replay
+## The 378 stable-weight witnesses
 
-```bash
-python verify_joint_coverage_witnesses.py \
-  --archive certificates_5m.jsonl.gz \
-  --witnesses joint_coverage_stable_weight_witnesses_2027-01-02.json \
-  --output joint_coverage_witness_replay.json
-```
+The exact witness manifest gives one positive integer weight ray for each of 378 records. The verifier:
+- binds each record to the recovered archive;
+- checks strict positivity and every open pairwise-ratio endpoint;
+- enumerates all ten labelled three-machine supports and all ordered resource-preserving replacement triples from (S^3), excluding identity;
+- recomputes both gain vectors and checks that no move has both weighted gains nonnegative with positive total gain.
 
-Local replay: **PASS**; 348 witnesses, 339,547 candidate moves checked, 348 strict-domain checks, zero failures.
+Exact replay: **PASS**, 378 witnesses, 380,603 candidate moves checked, zero failures.
 
-Witness manifest SHA-256: `140808dd2d2cf334468dadb2fe9705bb5202c0fb2a4b72c24345c7d7a7a9e38f`.
+Manifest SHA-256: `1c424aa85ade3a334ef24e96550c5276016ed55414e1f73cbe6f5efb8c36608a`.
+Verifier SHA-256: `6a29c10bca80fea65777ee8d8ca7f98692b3a075afa83112f01d6ef24ebc9a49`.
 
-Verifier SHA-256: `d7756712b0d9d491ee1a31b10af4d3b70a6515fe22a03d9b489322ba5d9f5b43`.
+## The 8 family-covered records: exact Farkas certificates
 
-## What this proves—and does not prove
+For each of the eight records, enumerate all triple moves with one gain vector identically zero. If a positive weight were stable, every corresponding nonzero gain vector (g) would have to satisfy (gcdotlambdale0).
 
-For each of the 348 listed records, there exists at least one strictly admissible positive weight for which no three-machine move in the declared universe is Pareto-improving. This disproves full-domain coverage by the triple moves on those records.
+Let (Alambdale0) collect:
+- (-lambda_ile0) for nonnegative weights;
+- the closed pairwise-ratio inequalities defining the feasible cone;
+- every distinct nonzero gain vector from a move whose other gain vector is identically zero.
 
-It does **not** show that those records are stable for every weight. It does not classify the 38 remaining records: they may be covered by a family of different moves, or may also have uncovered weights not found by this search. It does not cover four-machine moves, archive exporter completeness, or global theorem transfer.
+The certificate supplies exact nonnegative rational multipliers (y) such that (y^T A=t^T). For seven records, (t=(1,1,1,1,1)), contradicting (sum_ilambda_i=1). For record 41004, (t=(1,0,0,0,0)), contradicting (lambda_0>0). Therefore every admissible positive weight is improved by at least one move in this family.
 
-Current partition of the 630 pairwise-feasible records:
-- 203 archived stored-move blockers.
-- 41 additional uniform triple blockers.
-- 348 records with a stable positive-weight witness.
-- 38 records unresolved.
+The certificates use only four or five nonzero multipliers each. Independent exact replay rebuilt 8,227 candidates, 786 distinct forced gain vectors, and 955 constraint rows; all eight rational identities passed.
 
-These categories sum to 630.
+Certificate SHA-256: `fd1a9f095b0abeb12c96b282e3803985c3e74f23c619af735ede17338439c75b`.
+Verifier SHA-256: `f8edf084471d34233e39b041f59cfe57419519ad5096d6a82cdbfd6384b4a995`.
+
+## Scope boundary
+
+This is a complete classification for the declared three-machine replacement universe on the 630 pairwise-feasible records. It does not cover four-machine moves, establish archive exporter completeness, or transfer the finite result to a global theorem. The 378 stable-weight witnesses establish existence of a non-improving weight, not stability at every weight.
