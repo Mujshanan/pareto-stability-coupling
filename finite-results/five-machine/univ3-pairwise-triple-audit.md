@@ -69,3 +69,20 @@ The combined verifier uses Python standard-library `Fraction` arithmetic only; i
 - Replay bundle SHA-256: `a2e5738a24736e5c163896b34fb7a2990b6c36472ef1f65ebbefad941c45b145`
 
 The search script uses SciPy only to propose candidate duals. The exact acceptance replay is rational and solver-independent.
+
+
+## Four-machine follow-on screen (bounded certificate class)
+
+A separate exact vertex screen enumerated all resource-preserving four-machine replacements on the 386 records not eliminated by the triple audit:
+- 386/386 records processed;
+- 2,275,524 distinct four-machine gain-pair vectors tested;
+- 48,533 candidates had both coordinate gains nonnegative on the full closed pairwise-feasible weight polytope;
+- none had a strictly positive lower bound for total gain;
+- all 48,533 zero-total-minimum faces admitted a strictly-positive feasible weight (the first 1,539 were checked by exact LP certificates; the remaining 46,994 by an exact vertex-face criterion);
+- no boundary-only zero face, no four-machine blocker of either universal-domain certificate form, and no certificate failures.
+
+This is **not** a complete test for a four-machine move that blocks only on a proper subregion or at a particular admissible weight vector. It tests the same strong uniform-domain certificate forms used in the triple audit. The result therefore gives no theorem-level stability conclusion for the 386 records. The original exporter/classifier semantics remain unresolved.
+
+- Four-machine report SHA-256: `f2fcc17833a9e8fa6442381077318ed7f08dcc23b8fd78c85eaca0577f16939a`
+- Four-machine script SHA-256: `2e71d632df41e02be2a68826ac733146eaf04392af9652d8b2de6a0d05078d01`
+- Updated replay bundle SHA-256: `7ed35b106d22a163698abe00e435c341905e10f968303e577cbd09430f3ae1b6`
