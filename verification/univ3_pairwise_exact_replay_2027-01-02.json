@@ -1,0 +1,10 @@
+{
+  "status":"PASS",
+  "archive_sha256":"92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "univ3_records":2636,
+  "pair_constraints_rebuilt":26360,
+  "counts":{"empty_pairwise":1523,"cycle_inconsistent":483,"pairwise_feasible":630},
+  "cycle_product_distribution":{"2":449,"3/2":32,"4/3":2},
+  "pairwise_feasible_ids_match_existing_reconstruction":true,
+  "scope_limit":"This classifies pairwise feasibility for the archived UNIV_3 category. The 630 pairwise-feasible records are classified separately for support sizes 2–5; exporter completeness and global theorem transfer remain open."
+}
