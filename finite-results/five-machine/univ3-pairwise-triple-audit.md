@@ -52,11 +52,12 @@ The pairwise constraints force \(\lambda_2=\lambda_3=\lambda_4\), and \(\lambda_
 (0,-\lambda_2-\lambda_3+3\lambda_4)=(0,\lambda_4)\succeq(0,1/5).
 \]
 
-The report stores, for each of the 165 records, exact rational multipliers satisfying
+The report stores, for each of the 165 records, three exact rational dual decompositions for d⁰, d¹, and d⁰+d¹. They satisfy
 \[
 d=A^{\mathsf T}\mu+\nu\mathbf1+s,\qquad
-\mu\le0,\quad \nu\ge0,\quad s\ge0,
+\mu\le0,\quad \nu\ge0,\quad s\ge0.
 \]
+The exact checks require ν₀≥0, ν₁≥0, and ν₀₊₁>0, so the move satisfies the full Pareto cone—not merely one positive coordinate.
 where \(A\lambda\le0\) are the pairwise ratio inequalities. This gives \(d^{\mathsf T}\lambda\ge\nu\) on the entire normalized domain.
 
 | Disposition | Records |
@@ -76,7 +77,7 @@ The source archive used for this audit has SHA-256:
 
 The exact blocker report has SHA-256:
 
-\`8521889517b9e784df7fba339728d03c76210c003d17d3302e26016018b4dffc\`
+\`5783757068a76ea324f3d68beb05574953405057e67ea5585dd0f5a87a611a7f\`
 
 The joint pairwise-feasibility report has SHA-256:
 
