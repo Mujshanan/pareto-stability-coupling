@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "stable_weight_witnesses": 378,
+  "candidate_moves_checked_at_witnesses_by_support": {
+    "2": 24255,
+    "3": 380603,
+    "4": 3050827,
+    "5": 10238213
+  },
+  "full_630_candidate_universe_by_support": {
+    "2": 41212,
+    "3": 656609,
+    "4": 5262195,
+    "5": 17649574
+  },
+  "total_witness_candidate_checks": 13693898,
+  "total_full_630_candidate_universe": 23609590,
+  "pareto_improving_moves_found": 0,
+  "maximum_proven_int64_dot_bound": 79511040,
+  "integer_arithmetic": "NumPy int64 dot products; overflow excluded by checked bound 7*sum(weights) < 2^63.",
+  "claim": "Each of the 378 stable-weight records has one strictly admissible weight with no Pareto-improving nontrivial redistribution on any support size 2, 3, 4, or 5.",
+  "scope_limit": "The 252 other records are blocked at every admissible weight by triple moves. This finite archive classification does not establish exporter completeness or a global theorem."
+}
