@@ -29,6 +29,23 @@ H = (0, 0, 3, 4, 6, 7)
 
 These payoff functions are not identical as written. No equivalence map or theorem transfer is supplied in this package. Therefore the C' threshold certificate must not be cited as a result for the repository's currently declared model until that correspondence is proved or the theorem statement is explicitly scoped to the package's parameterized payoff family.
 
+
+### Direct sign-separation witness
+
+The mismatch is not merely a choice of additive or linear normalization. At (a=5/2), consider the legal two-machine first-coordinate reallocation
+[
+((0,5),(2,5))longrightarrow((1,5),(1,5)).
+]
+Both coordinate totals are conserved and every state satisfies (0\le r\le s\le5). For equal machine weights, its first-coordinate gain is
+[
+2H(1)-H(0)-H(2)=-3
+]
+under the repository's fixed (H=(0,0,3,4,6,7)), but
+[
+2H_{5/2}(1)-H_{5/2}(0)-H_{5/2}(2)=\tfrac32
+]
+under the package payoff. Thus even the sign of a legal resource-preserving move changes. The two payoff models cannot be silently identified for Pareto-stability purposes. (In a four-machine setting this move can be padded by two unchanged machines.)
+
 ## Checks executed against the uploaded archive
 
 All commands were run from the extracted package directory.
