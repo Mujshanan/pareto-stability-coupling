@@ -92,21 +92,25 @@ def main():
                                 max0, max1)
         total_triple_moves += len(moves)
 
-    # Unordered complementary partitions; orient each by G0 on A, G1 on B.
+    # Test both orientations of every unordered complementary partition.
     candidates = []
     for A0 in combinations(range(6), 3):
         B0 = tuple(i for i in range(6) if i not in A0)
         if A0 > B0:
             continue
-        arow = triple_rows[A0]
-        brow = triple_rows[B0]
-        if arow[1] and brow[2]:
-            candidates.append((A0, B0, arow[1], brow[2], arow[3], brow[4]))
+        for A, B in ((A0, B0), (B0, A0)):
+            arow = triple_rows[A]
+            brow = triple_rows[B]
+            if arow[1] and brow[2]:
+                candidates.append((A, B, arow[1], brow[2], arow[3], brow[4]))
 
     expected = [
         ((0, 1, 3), (2, 4, 5), 20, 55, 20, 5),
         ((0, 1, 4), (2, 3, 5), 18, 75, 12, 4),
         ((0, 1, 5), (2, 3, 4), 22, 73, 12, 6),
+        ((1, 4, 5), (0, 2, 3), 16, 59, 8, 4),
+        ((1, 3, 5), (0, 2, 4), 19, 12, 16, 5),
+        ((1, 3, 4), (0, 2, 5), 46, 63, 16, 3),
         ((0, 3, 4), (1, 2, 5), 46, 63, 10, 2),
         ((0, 3, 5), (1, 2, 4), 14, 12, 10, 5),
         ((0, 4, 5), (1, 2, 3), 10, 59, 5, 4),
