@@ -7,39 +7,49 @@ The 630 pairwise-feasible five-machine records now have a disjoint classificatio
 | Class | Records | Exact evidence |
 |---|---:|---|
 | Uniformly blocked by a single triple move | 244 | 203 archived stored moves + 41 fresh alternative blockers, exact active-set replay |
-| Stable at at least one admissible positive weight | 378 | Exact rational weight witnesses; 348 earlier witnesses plus 30 supplemental witnesses |
+| Stable at at least one admissible positive weight | 378 | Exact rational weight witnesses |
 | Blocked at every admissible positive weight by a family of moves | 8 | Exact Farkas certificates over forced one-coordinate-zero gain vectors |
 | **Total** | **630** | Disjoint and exhaustive partition |
 
-## Supplemental 30 stable-weight witnesses
+## The 378 stable-weight witnesses
 
-The 30 additional records are:
-`5569, 5586, 6547, 6600, 7354, 7396, 21739, 21756, 22717, 22770, 23566, 28693, 28710, 32074, 32091, 32119, 32172, 32200, 33547, 33600, 34396, 36928, 36981, 37009, 37210, 40837, 40918, 40998, 41001`.
+The exact witness manifest supplies one positive integer weight ray for each of 378 records. The verifier checks strict admissibility and enumerates every ordered resource-preserving triple replacement on all ten supports.
 
-Two exact positive rays suffice:
-- `(1,1,1,1,2)` for 25 records.
-- `(1,1,1,2,2)` for 5 records.
+Exact replay: **PASS**, 378 witnesses, 380,603 candidate moves checked, zero failures.
 
-The independent checker enumerates every resource-preserving triple replacement for each record, verifies strict admissibility against the pair-ratio domain, and checks that no move has both weighted gains nonnegative with positive total gain. Result: **30 records, 41,056 moves checked, zero failures**.
+Manifest SHA-256: `1c424aa85ade3a334ef24e96550c5276016ed55414e1f73cbe6f5efb8c36608a`.
 
-## Eight family-coverage certificates
+Witness verifier Git blob ID: `3d469ae80a94dfc18323987847feba7a8d6a5928`.
 
-For each of the eight records, enumerate all triple replacements with one gain coordinate identically zero and the other gain vector nonzero. If a positive weight had no improving move, every such forced gain vector would satisfy `g dot lambda <= 0`. Exact nonnegative Farkas multipliers combine those inequalities and valid pair-domain inequalities to produce either `sum(lambda_i) <= 0`, contradicting normalization, or `lambda_0 <= 0`, contradicting strict positivity.
+## The 8 family-coverage certificates
 
-The independent checker rebuilds all forced gain vectors and constraint rows from the archive and verifies all eight rational Farkas identities:
-- 8 records.
-- 8 exact identities.
-- 786 unique forced gain vectors.
-- 955 constraint rows rebuilt.
-- 8,227 triple replacements enumerated.
-- Zero failures.
+For each record, enumerate all triple moves with one gain coordinate identically zero. If a positive weight had no improving move, every corresponding nonzero gain vector (g) would satisfy (gcdotlambdale0).
+
+Let (Alambdale0) collect nonnegative-weight constraints, closed pairwise-ratio inequalities, and the forced gain vectors. Exact nonnegative rational multipliers (y) satisfy (y^T A=t^T):
+- Seven records have (t=(1,1,1,1,1)), contradicting (sum_ilambda_i=1).
+- Record 41004 has (t=(1,0,0,0,0)), contradicting strict positivity (lambda_0>0).
+
+Independent exact replay rebuilt 8,227 candidate moves, 786 distinct forced gain vectors, and 955 constraint rows; all eight rational identities passed.
+
+Certificate SHA-256: `fd1a9f095b0abeb12c96b282e3803985c3e74f23c619af735ede17338439c75b`.
+
+Farkas verifier Git blob ID: `367312df08b9c18867ae7f3c863f5d3a4d0dc770`.
 
 ## Partition replay
 
-`verify_630_three_machine_partition.py` checks that the four classes are pairwise disjoint, contain exactly 630 records in total, and bind to archived `UNIV_3` records. The mathematical evidence for the classes is provided by the separate exact active-set, stable-weight, and Farkas checkers.
+The partition manifest is `complete_630_three_machine_partition_manifest.json`. Run:
 
-## Interpretation
+```bash
+python verify_630_three_machine_partition.py \
+  --archive certificates_5m.jsonl.gz \
+  --manifest complete_630_three_machine_partition_manifest.json \
+  --output complete_630_partition_replay.json
+```
 
-For these eight records, the certificate proves that **every** admissible positive weight has at least one improving move in the declared triple universe. For the other 378 records in this residual class, a particular admissible weight with no improving triple move is supplied and exactly checked.
+Exact replay: **PASS**; 630 archived records, four disjoint classes, zero overlaps, and the union equals the pairwise-feasible set.
 
-Combined with the 244 uniform blockers, this classifies all 630 pairwise-feasible records with respect to three-machine moves. It does not cover four-machine moves, exporter completeness, or global theorem transfer. A record classified as stable at one weight is not claimed stable at every weight.
+## Interpretation and scope
+
+The triple-move family covers the entire positive-weight domain on 252 records (244 by one move, 8 by a family), and does not cover the entire domain on 378 records. The 378 witnesses establish existence of a non-improving weight, not stability at every weight.
+
+This classification is complete for the declared three-machine replacement universe on the 630 pairwise-feasible records. It does not cover four-machine moves, establish archive exporter completeness, or transfer the finite result to a global theorem.
