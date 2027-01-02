@@ -1,8 +1,8 @@
-# Complete three-machine classification of the 630 pairwise-feasible records
+# Complete three-machine classification of the 630 pairwise-feasible records, with four-machine witness extension
 
 Archive SHA-256: `92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f`.
 
-The 630 pairwise-feasible five-machine records now have a disjoint classification under the declared universe of all labelled three-machine supports and all ordered resource-preserving replacement triples.
+The 630 pairwise-feasible five-machine records have a disjoint classification under the declared universe of all labelled three-machine supports and all ordered resource-preserving replacement triples.
 
 | Class | Records | Exact evidence |
 |---|---:|---|
@@ -30,12 +30,26 @@ The independent checker rebuilds all forced gain vectors and constraint rows fro
 - Strict positive-domain nonemptiness independently witnessed for all eight records.
 - Zero failures.
 
+## Four-machine extension
+
+All 378 stable-weight witnesses were then tested against every resource-preserving four-machine replacement on all five four-machine supports.
+
+- 3,050,827 four-machine candidates checked at the 378 witnesses.
+- Zero Pareto-improving four-machine moves found.
+- Full candidate universe across all 630 pairwise-feasible records independently counted: 5,262,195.
+- Maximum integer dot-product bound: 79,511,040, below the signed 64-bit limit; overflow is explicitly excluded.
+
+Thus the 378 records each have at least one admissible weight with no improving move of support size three **or four**. The 252 records already blocked by triple moves remain uniformly blocked in the enlarged move universe.
+
+Verifier: `verify_joint_coverage_3_4_witnesses.py`.
+Replay summary: `four-machine-extension-replay-2027-01-02.json`.
+
 ## Partition replay
 
 The disjoint class manifest is `complete_630_three_machine_partition_manifest.json`. The checker confirms four disjoint classes, 630 archived `UNIV_3` records, zero overlaps, and equality with the pairwise-feasible set.
 
-## Interpretation
+## Interpretation and scope
 
-The triple-move family covers the entire positive-weight domain on **252 records** (244 by a single move, 8 by a family), and does not cover the entire domain on **378 records**. The 378 witnesses prove existence of a non-improving weight; they do not prove stability at every weight.
+For support sizes three and four, the 630 records split into 252 whose entire positive-weight domain is covered by triple moves and 378 that each have a positive weight with no improving triple- or four-machine move.
 
-This classification is complete for the declared three-machine replacement universe on the 630 pairwise-feasible records. It does not cover four-machine moves, establish archive exporter completeness, or transfer the finite result to a global theorem.
+The 378 witnesses do not establish stability at every weight. Five-machine moves remain untested; archive exporter completeness and global theorem transfer also remain open.
