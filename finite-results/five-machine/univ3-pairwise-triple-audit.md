@@ -135,4 +135,16 @@ This strengthens the 30 witness checks to a full-cell statement for those **30 s
 
 - Exact selected-cell replay script SHA-256: `e7cc1c2efac9e1a6f5fd5531d79a20663c5cedfa00adac98f35242f651d62dd4`
 - Exact selected-cell report SHA-256: `658b79aa3634aaa655c5866ce78e59fd2a6387c52246737ecd20b739757f572b`
-- Portable bundle SHA-256: `d4ee731c856e0636b171e90208d51eb7da7fa9c519262a253941c7ae3116a56f`
+- Portable bundle SHA-256: `28b64e9102f77fcfb38aab79238c1c55a479f933757521229364d56f847d6b81`
+
+
+## Exact reduction of remaining opposing-pair candidates
+
+Across the 41 records whose candidate lists contain both coordinate-move families, the 37,421 raw A×B move pairs depend only on the two coordinate gain vectors. Deduplicating those vectors reduces the search to **1,450 distinct pairwise-feasibility cells**. An exact standard-library replay verifies a strictly-positive normalized rational weight satisfying all ten true open/closed pairwise ratio intervals and both strict triple-gain inequalities for **1,314 cells**.
+
+The remaining 136 cells do not yet have an exact classification. The existing 3,412 dual certificates cover 88 distinct cells from the 11 records with no common-positive pair; the other 48 cells still need exact Farkas certificates or positive witnesses. The numerical LP candidate screen is not treated as a proof for those 48.
+
+- Candidate reduction JSON SHA-256: `1ff26b2b8e820ddb65ad9d6462cf989aee5d9f0ecc828255c9a097e5f074a9eb`
+- Exact 1,314-cell positive-witness replay script SHA-256: `19b18c6c9ec809d031a0a58c56f4049799e80ce4aa958415c29162a63a414dbe`
+- Exact 1,314-cell replay report SHA-256: `0af3e3a7d5826b17f24bd829a92f3a14985aaea79872c2b2137c53b400d8bcf1`
+- Updated portable replay bundle SHA-256: `28b64e9102f77fcfb38aab79238c1c55a479f933757521229364d56f847d6b81`
