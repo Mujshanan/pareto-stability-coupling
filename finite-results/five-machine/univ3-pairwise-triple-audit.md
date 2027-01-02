@@ -71,19 +71,42 @@ The combined verifier uses Python standard-library `Fraction` arithmetic only; i
 The search script uses SciPy only to propose candidate duals. The exact acceptance replay is rational and solver-independent.
 
 
-## Four-machine follow-on screen (bounded certificate class)
+## Existential four-machine search
 
-A separate exact vertex screen enumerated all resource-preserving four-machine replacements on the 386 records not eliminated by the triple audit:
-- 386/386 records processed;
-- 2,275,524 distinct four-machine gain-pair vectors tested;
-- 48,533 candidates had both coordinate gains nonnegative on the full closed pairwise-feasible weight polytope;
-- none had a strictly positive lower bound for total gain;
-- all 48,533 zero-total-minimum faces admitted a strictly-positive feasible weight (the first 1,539 were independently checked by rational vertex enumeration; the remaining 46,994 by the search vertex-face criterion);
-- no boundary-only zero face, no four-machine blocker of either universal-domain certificate form, and no certificate failures.
+A separate existential search tested whether a four-machine move blocks at **some** strictly-positive admissible weight. For each resource-preserving move, it applies the exact necessary filter
+- max_P g0 >= 0;
+- max_P g1 >= 0;
+- max_P (g0+g1) > 0,
+where maxima are over the vertices of the closed pairwise-feasible weight polytope P.
 
-This is **not** a complete test for a four-machine move that blocks only on a proper subregion or at a particular admissible weight vector. It tests the same strong uniform-domain certificate forms used in the triple audit. The result therefore gives no theorem-level stability conclusion for the 386 records. The original exporter/classifier semantics remain unresolved.
+The search processed all 386 records remaining after the 244 triple blockers and enumerated **1,216,948 distinct four-machine gain-pair vectors**. Exactly **179 records** had a candidate pass the filter; each produced an exact rational positive-weight witness. There were zero rationalization abstentions. The solver-independent replay checked all 179 against the archive, resource preservation, strict positivity and normalization of weights, all ten exact pairwise allowed-ratio intervals including open/closed endpoints, and both weighted gains. All 179 passed.
 
-- Four-machine report SHA-256: `b06f360550720675999f6eb437b35d8d4bd9b9135da97058d67a878785ae17a`
-- Four-machine script SHA-256: `2e71d632df41e02be2a68826ac733146eaf04392af9652d8b2de6a0d05078d01`
-- Independent first-51 exact recheck script SHA-256: `ca00bbe6be14daba4b56e26df4d6c454f094c31a94e7696bffca8ab561ebc7e1`
-- Updated replay bundle SHA-256: `7e381a8e0b8b96c9eea2be12e18aba84a678eca56513975e20ac64f5db666511`
+## Exact finite-model stability result for 207 records
+
+The remaining **207 records** were independently replayed over every resource-preserving move on coalitions of sizes 2, 3, and 4. The explicit model is S={(r,s): 0<=r<=s<=5}, H=(0,0,3,4,6,7), with both coordinate resource sums conserved.
+
+For each record, the replay constructs the exact pairwise-feasible weight polytope, verifies a strictly-positive weight in the true allowed-ratio intervals, and enumerates every ordered replacement tuple for every coalition of sizes 2, 3, and 4. Across the 207 records it checks **1,141,618 distinct gain-pair vectors**. For each move it computes exact maxima of g0, g1, and g0+g1 over the pairwise-feasible polytope. No move satisfies the necessary condition max(g0)>=0, max(g1)>=0, max(g0+g1)>0.
+
+Thus, within this explicit finite model, these 207 configurations are **4-stable for every positive weight in their pairwise-feasible domain**. A separate exact open/closed endpoint replay checked all 207 positive-domain witnesses and passed. A separate existential triple screen on these 207 records checked 141,320 distinct triple gain-pair vectors and found zero candidates passing the necessary condition.
+
+## Current partition of the 2,636-record archive
+
+| Disposition | Records |
+|---|---:|
+| Excluded by pairwise constraints (empty pair interval or contradictory cycle) | 2,006 |
+| Exact triple-move blockers (uniform-sum or strict-interior) | 244 |
+| Exact four-machine blocker at a particular admissible positive weight | 179 |
+| Exact 4-stable configurations for every admissible positive weight in the finite model | 207 |
+| Total | 2,636 |
+
+This is a finite-model result, not yet a resolution of the intended theorem. The original UNIV_3 exporter/classifier semantics and exact theorem hypotheses remain unrecovered. In particular, if the theorem is specifically about configurations admitting two opposing triple moves, the 207 stable configurations must still be checked against that additional hypothesis before they can be called counterexamples to that theorem. The 179 four-machine witnesses show instability at their stated weights, not at every admissible weight.
+
+### Existential-search and stable-replay identities
+
+- Four-machine existential search report SHA-256: `565243e86373efbe8bffee3185ed7277c8e3445d8e19309856e75e0c6c15c8e2`
+- Four-machine existential search script SHA-256: `f9f04da2edf6ca42d544d9a6ea0519f54dd245f5fc80f28f92e7150bfebde298`
+- Exact replay of 179 four-machine witnesses SHA-256: `0fd2243be8dc56100d4d86a2e6f97677615883858dd0fd9f71104eb1f3c2c097`
+- Triple existential screen report SHA-256: `fa08c50ea75ea07a7f28f3b04d405dea26c3cf99cd8e7ff187a57ca9861339b0`
+- Exact 207-record stability replay SHA-256: `3fde5262f58c64eec186dfbaf4b6939c300c9797b1e834b0e409c34e75d67855`
+- Positive-domain replay SHA-256: `185eae426f476aecc2649a3d5a01453d138cad412c113f65f0821199b5554901`
+- Updated replay bundle SHA-256: `82d98eb13f6fb0a7d57b3064de6c93642ed5379770a6af34384e278506fd7600`
