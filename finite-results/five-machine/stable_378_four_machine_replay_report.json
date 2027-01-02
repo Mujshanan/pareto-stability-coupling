@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "witness_records": 378,
+  "four_machine_candidates_checked": 2362386,
+  "violating_records": 0,
+  "batch_count": 13,
+  "claim": "Every supplied stable-weight witness was checked against every resource-preserving replacement on every four-machine support with all four states changed; no Pareto-improving move was found."
+}
