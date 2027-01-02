@@ -29,15 +29,15 @@ A contradictory-cycle example is record idx=672. Its pairwise constraints imply 
 
 ## Triple-move blockers
 
-Among the 630 records surviving pairwise compatibility, **231 feasible three-machine moves** have exact Pareto-blocker certificates:
+Among the 630 records surviving pairwise compatibility, **232 feasible three-machine moves** have exact Pareto-blocker certificates:
 
 - **165 uniform-sum blockers using the archived move:** exact duals prove g0 >= 0, g1 >= 0, and g0+g1 >= nu > 0 on the closed pairwise-feasible normalized weight polytope.
 - **38 strict-interior blockers using the archived move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
-- **28 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
+- **29 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
 
-Thus 193 uniform-sum certificates plus 38 strict-interior certificates give 231 exact triple-move blockers.
+Thus 194 uniform-sum certificates plus 38 strict-interior certificates give 232 exact triple-move blockers.
 
-The 28 alternative moves are:
+The 29 alternative moves are:
 
 | Record | Support | Replacement states | Resource totals | Lower bounds (g0,g1,g0+g1) |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@ The 28 alternative moves are:
 | 32199 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
 | 28737 | (2,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
 | 22797 | (2,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
+| 21783 | (2,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
 
 For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). Its alternative replacement on machines (2,3,4) preserves both resource totals (5,11). The gain vectors are d0=(0,0,0,0,1) and d1=(0,0,-1,0,1), with exact lower bounds (1/4,0,1/4) across the entire closed pairwise-feasible weight domain.
 
@@ -78,15 +79,15 @@ For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2)
 |---|---:|
 | Excluded by empty pairwise ratio set | 1,523 |
 | Excluded by contradictory pairwise cycle | 483 |
-| Excluded by an exact three-machine blocker | 231 |
-| Not eliminated by these tests | 399 |
+| Excluded by an exact three-machine blocker | 232 |
+| Not eliminated by these tests | 398 |
 | Total | 2,636 |
 
-Therefore 2,237 / 2,636 = 84.86% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **399 are not certified stable**; other triple- or four-machine moves may block them.
+Therefore 2,238 / 2,636 = 84.90% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **398 are not certified stable**; other triple- or four-machine moves may block them.
 
 ## Follow-on exact all-triple search
 
-A separate checkpointed vertex-screen search has processed 410 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 311,355 unique gain-pair candidates and found 28 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
+A separate checkpointed vertex-screen search has processed 427 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 332,285 unique gain-pair candidates and found 29 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
 
 ## Replay and artifact identity
 
@@ -95,20 +96,20 @@ The combined replay is standard-library only; it uses Fraction arithmetic and no
 - 1,523 empty-pair exclusions;
 - 483 exact contradictory-cycle exclusions;
 - 630 jointly pairwise-feasible records;
-- 193 uniform-sum dual certificates;
+- 194 uniform-sum dual certificates;
 - 38 strict-interior zero-face certificates.
 
 Source archive SHA-256:
 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
 
 Combined report SHA-256:
-1ee4bbec1c115adcf3a23d89e82616744d66953591ce5f5aa32fd97a43a432b1
+28bf82fd40afb381769349cc63bb526c2da93e8ba5b6244a5061669a1502e4fd
 
 Combined replay SHA-256:
-17b7dfc702f3043f59a71d33e6b00ebd96c563d14222f2001fe558c56af00c75
+f5c71df629c399b0fca8a573994d6ebfcc405b29b1ea17371eca3ff5e8aa0764
 
 Replay bundle SHA-256:
-32193a94e3dbcd87ad1200b10bb64a086f14524ad8b64e371eb6b48ae148d703
+fc6b503aeed128dd90716cfb9b0b339ef23539ea3e624a92ec65a55fa10764cb
 
 The exact archive and replay bundle are not included in this documentation-only PR. A fresh clone needs the archive before it can reproduce the counts. The original UNIV_3 classifier/exporter semantics and search completeness remain unresolved. No full theorem closure is claimed.
 
@@ -142,4 +143,7 @@ The latest three alternative moves complete the current set of 28:
 | 28737 | (2,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
 | 22797 | (2,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
 
-Independent verification report `univ3_new_triple_blockers_twenty_eight_verified.json` has SHA-256 `c04bcd39dce98f560f59385d1f671cb3a8b7a4691da2d827dc64713d47c91eb7`.
+Independent verification report `univ3_new_triple_blockers_twenty_nine_verified.json` has SHA-256 `55367ebd4167d40c53b8312d70219c6d9f5b8725b022ef38cd656a172a54b731`.
+
+
+The final alternative move, record 21783, uses support (2,3,4) and replacement states ((0,2),(5,5),(5,5)); it preserves resource totals (10,12) and has exact lower bounds (1/7,0,1/7) on (g0,g1,g0+g1).
