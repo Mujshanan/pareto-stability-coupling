@@ -35,3 +35,16 @@ Thus 195,345 is an exact lower bound on nonempty distinct blocking regions, not 
 ## Next obligation
 
 Generate exact infeasibility certificates for the remaining predicates (or mark numerically ambiguous cases ABSTAIN). Then solve the union-coverage problem over the exact nonempty regions, including lower-dimensional faces and strict endpoints. Four-machine moves and global theorem transfer remain separate.
+
+
+## Independent replay
+
+The standalone checker `verify_positive_region_witnesses.py` regenerates the pairwise ratio intervals from the archive and verifies every stored rational witness. Run:
+
+```bash
+python verify_positive_region_witnesses.py \
+  --archive certificates_5m.jsonl.gz \
+  --witnesses exact_positive_region_witnesses_427.json.gz
+```
+
+The checker binds both inputs by SHA-256 and fails closed on any mismatch, malformed record, domain violation, or gain-predicate violation. The gzip witness bundle is attached to the research thread; its exact SHA-256 is recorded above.
