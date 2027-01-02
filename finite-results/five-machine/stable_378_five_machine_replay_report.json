@@ -1,0 +1,7 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "witness_records": 378,
+  "five_machine_candidates_checked": 7543734,
+  "violating_records": 0,
+  "claim": "Each of the 378 supplied stable-weight witnesses is strictly admissible and has no Pareto-improving replacement involving all five machines."
+}
