@@ -124,4 +124,4 @@ This verifies the reconstructed implication for the archived finite model. It do
 - 30 same-weight opposing-triple / four-blocker replay SHA-256: `ae1578138a66d3513b5a7e9fa0e5ce5f2ac27fb29cf72b6956c28ea1d413f336`
 - 3,412 dual-certificate replay SHA-256: `8650c226436059cf0207d78e307436902f3232d34f1d514be7ae18f089daab85`
 - Combined finite-archive theorem-result JSON SHA-256: `c1aae4d1fc342ecec468891fb441857743d55e06d6d7abe2cd6dcb733f17bbad`
-- Updated replay bundle SHA-256: `7154e5e0914ca4b5850665025933c4d3aab7db7de8ce66c59a7a208267734325`
+- Updated replay bundle SHA-256: `a3836fdef93b651ecdbb73fe5bf732b951bc1a234e100533e45c1ab46402a283`
