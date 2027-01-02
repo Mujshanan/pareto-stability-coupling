@@ -30,4 +30,4 @@ python verify_motzkin_branch_completeness.py \
   --output motzkin_branch_completeness_replay.json
 ```
 
-Local exact replay: **PASS**. Verifier SHA-256: `acff705fdf5c9ba3b21ab4022827c49d29161ebc7a97f0eb2ba29c3eba6f9891`. Replay SHA-256: `dd5a28f431aee39922d072a1f2a64b5f04434caad259fd7926d55d9c6c18ccf5`.
+Local exact replay: **PASS**. Verifier Git blob ID: `30c06446ae66f5d571ab7e703bf17ed2a45b3e93`. Replay-summary Git blob ID: `232e6e19be0a951ad0205462a97c60cbfb46e186`.
