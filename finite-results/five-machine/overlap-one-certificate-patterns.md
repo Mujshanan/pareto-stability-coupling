@@ -44,7 +44,7 @@ The 803 overlap-one pair occurrences split as follows:
 
 The stored certificates cover the complete ordered overlap-one support-pair family. They do **not** show that opposing triple supports always intersect in exactly one machine: the same extraction finds 1,919 overlap-two and 291 identical-support pair occurrences. These are certificate-row incidences, not counts of distinct theorems or independent counterexamples.
 
-This is an archive-level structural result. It does not recover the original `UNIV_3` classifier, prove the generator's enumeration complete, or reduce the 419 records still uneliminated by the separate exact necessary-stability audit. Those 419 are not certified stable. P2-09 remains PARTIAL / OPEN.
+This is an archive-level structural result. It does not recover the original `UNIV_3` classifier, prove the generator's enumeration complete, or reduce the 409 records still uneliminated by the separate exact necessary-stability audit. Those 409 are not certified stable. P2-09 remains PARTIAL / OPEN.
 
 ## Replay artifacts
 
