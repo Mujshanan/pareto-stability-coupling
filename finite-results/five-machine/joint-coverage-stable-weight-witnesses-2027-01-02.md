@@ -40,10 +40,16 @@ Let (Alambdale0) collect:
 
 The certificate supplies exact nonnegative rational multipliers (y) such that (y^T A=t^T). For seven records, (t=(1,1,1,1,1)), contradicting (sum_ilambda_i=1). For record 41004, (t=(1,0,0,0,0)), contradicting (lambda_0>0). Therefore every admissible positive weight is improved by at least one move in this family.
 
-The certificates use only four or five nonzero multipliers each. Independent exact replay rebuilt 8,227 candidates, 786 distinct forced gain vectors, and 955 constraint rows; all eight rational identities passed.
+Independent exact replay:
+- 8,227 candidate moves enumerated.
+- 786 unique forced gain vectors.
+- 955 constraint rows rebuilt.
+- 61 exact pairwise-polytope vertices and 51,322 active sets reconstructed.
+- Strict positive-domain nonemptiness checked for all 8 records.
+- All 8 rational Farkas identities passed; zero failures.
 
 Certificate SHA-256: `fd1a9f095b0abeb12c96b282e3803985c3e74f23c619af735ede17338439c75b`.
-Farkas verifier Git blob ID: `367312df08b9c18867ae7f3c863f5d3a4d0dc770`.
+Farkas verifier Git blob ID: `86f478468fd036011998c3d81ff1b76d0380d1e5`.
 
 ## Disjoint partition replay
 
