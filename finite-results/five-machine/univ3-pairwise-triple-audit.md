@@ -73,40 +73,55 @@ The search script uses SciPy only to propose candidate duals. The exact acceptan
 
 ## Existential four-machine search
 
-A separate existential search tested whether a four-machine move blocks at **some** strictly-positive admissible weight. For each resource-preserving move, it applies the exact necessary filter
+A separate existential search tested whether a four-machine move blocks at **some** strictly-positive admissible weight. For each resource-preserving move, it applies the exact necessary filter:
 - max_P g0 >= 0;
 - max_P g1 >= 0;
 - max_P (g0+g1) > 0,
 where maxima are over the vertices of the closed pairwise-feasible weight polytope P.
 
-The search processed all 386 records remaining after the 244 triple blockers and enumerated **1,216,948 distinct four-machine gain-pair vectors**. Exactly **179 records** had a candidate pass the filter; each produced an exact rational positive-weight witness. There were zero rationalization abstentions. The solver-independent replay checked all 179 against the archive, resource preservation, strict positivity and normalization of weights, all ten exact pairwise allowed-ratio intervals including open/closed endpoints, and both weighted gains. All 179 passed.
+The search processed all 386 records remaining after the 244 triple blockers and enumerated **1,216,948 distinct four-machine gain-pair vectors**. Exactly **179 records** had a candidate pass the filter; each produced an exact rational positive-weight witness. There were zero rationalization abstentions. A solver-independent replay checked all 179 against the archive, resource preservation, strict positivity and normalization of weights, all ten exact pairwise allowed-ratio intervals including open/closed endpoints, and both weighted gains. All 179 passed.
 
-## Exact finite-model stability result for 207 records
+## Same-weight opposing triple moves
 
-The remaining **207 records** were independently replayed over every resource-preserving move on coalitions of sizes 2, 3, and 4. The explicit model is S={(r,s): 0<=r<=s<=5}, H=(0,0,3,4,6,7), with both coordinate resource sums conserved.
+For the reconstructed hypothesis, two distinct resource-preserving triple moves must exist at the **same** strictly-positive admissible weight: one has positive weighted gain in coordinate 0, the other in coordinate 1.
 
-For each record, the replay constructs the exact pairwise-feasible weight polytope, verifies a strictly-positive weight in the true allowed-ratio intervals, and enumerates every ordered replacement tuple for every coalition of sizes 2, 3, and 4. Across the 207 records it checks **1,141,618 distinct gain-pair vectors**. For each move it computes exact maxima of g0, g1, and g0+g1 over the pairwise-feasible polytope. No move satisfies the necessary condition max(g0)>=0, max(g1)>=0, max(g0+g1)>0.
+The exact triple-move screen on the 179 four-machine-blocked records found:
+- 41 records with a coordinate-0-positive triple move somewhere in P and a coordinate-1-positive triple move somewhere in P;
+- **30 records** with a common positive weight where both moves are strictly positive;
+- **11 records** where both move families exist separately but no common positive weight exists;
+- 138 records with no positive triple move in either coordinate anywhere in P.
 
-Thus, within this explicit finite model, these 207 configurations are **4-stable for every positive weight in their pairwise-feasible domain**. A separate exact open/closed endpoint replay checked all 207 positive-domain witnesses and passed. A separate existential triple screen on these 207 records checked 141,320 distinct triple gain-pair vectors and found zero candidates passing the necessary condition.
+For each of the 30 common-weight cases, an exact four-machine blocker was found at that **same weight**. A solver-independent replay checks both triple moves, their strict positive gains, the four-machine move, resource preservation, all ten exact pairwise ratio intervals, and the four-machine weighted gains. All 30 passed.
 
-## Current partition of the 2,636-record archive
+The 11 remaining records have 3,412 possible cross-coordinate triple-move pairs. Each pair is excluded by an exact rational LP-dual certificate proving that the maximum common positive margin is at most zero. A separate standard-library replay checked all 3,412 dual identities; zero abstentions.
+
+The remaining **207 records** were independently replayed over every resource-preserving move on coalitions of sizes 2, 3, and 4. The explicit model is S={(r,s): 0<=r<=s<=5}, H=(0,0,3,4,6,7), with both coordinate resource sums conserved. Across these 207 records the replay checks **1,141,618 distinct gain-pair vectors**. No move satisfies the necessary condition max(g0)>=0, max(g1)>=0, max(g0+g1)>0. All 207 have a strictly-positive pairwise-domain witness satisfying the true open/closed ratio intervals. They are 4-stable for every positive weight in their pairwise-feasible domain and have no positive triple move in either coordinate anywhere in P.
+
+## Finite-archive implication and partition
+
+The exact archive partition is:
 
 | Disposition | Records |
 |---|---:|
 | Excluded by pairwise constraints (empty pair interval or contradictory cycle) | 2,006 |
 | Exact triple-move blockers (uniform-sum or strict-interior) | 244 |
-| Exact four-machine blocker at a particular admissible positive weight | 179 |
-| Exact 4-stable configurations for every admissible positive weight in the finite model | 207 |
+| Four-machine blocker at some admissible positive weight | 179 |
+| 4-stable for every pairwise-feasible positive weight, with no positive triple move in either coordinate | 207 |
 | Total | 2,636 |
 
-This is a finite-model result, not yet a resolution of the intended theorem. The original UNIV_3 exporter/classifier semantics and exact theorem hypotheses remain unrecovered. In particular, if the theorem is specifically about configurations admitting two opposing triple moves, the 207 stable configurations must still be checked against that additional hypothesis before they can be called counterexamples to that theorem. The 179 four-machine witnesses show instability at their stated weights, not at every admissible weight.
+Therefore, for all 2,636 archived records under the explicit finite model, **no record is both 4-stable and admits same-weight opposing triple moves**:
+- records in the first 2,006 are not pairwise stable;
+- records in the next 244 have an exact triple blocker;
+- among the next 179, every record with same-weight opposing triple moves (30 cases) has a four-machine blocker at that same weight, while the other 149 have no such opposing pair;
+- the final 207 are 4-stable but have no positive triple move in either coordinate anywhere in the pairwise-feasible domain.
 
-### Existential-search and stable-replay identities
+This verifies the reconstructed implication for the archived finite model. It does not yet prove the intended global theorem: the original UNIV_3 exporter/classifier source and completeness remain unrecovered, and the exact theorem hypothesis must be confirmed against that source.
 
-- Four-machine existential search report SHA-256: `565243e86373efbe8bffee3185ed7277c8e3445d8e19309856e75e0c6c15c8e2`
-- Four-machine existential search script SHA-256: `f9f04da2edf6ca42d544d9a6ea0519f54dd245f5fc80f28f92e7150bfebde298`
-- Exact replay of 179 four-machine witnesses SHA-256: `0fd2243be8dc56100d4d86a2e6f97677615883858dd0fd9f71104eb1f3c2c097`
-- Triple existential screen report SHA-256: `fa08c50ea75ea07a7f28f3b04d405dea26c3cf99cd8e7ff187a57ca9861339b0`
-- Exact 207-record stability replay SHA-256: `3fde5262f58c64eec186dfbaf4b6939c300c9797b1e834b0e409c34e75d67855`
-- Positive-domain replay SHA-256: `185eae426f476aecc2649a3d5a01453d138cad412c113f65f0821199b5554901`
-- Updated replay bundle SHA-256: `82d98eb13f6fb0a7d57b3064de6c93642ed5379770a6af34384e278506fd7600`
+### Opposing-triple proof artifact identities
+
+- 179-record exact triple-coordinate candidate screen SHA-256: `12d3e3a6ca526c334ded256e5f67cc187e4308478f879c1b2cebec6b1002ed5f`
+- 207-record exact triple-coordinate candidate screen SHA-256: `5d24f5374f18236ff935455aa3039c2fbfe6955958f2ccc8a34da1f53b218374`
+- 30 same-weight opposing-triple / four-blocker replay SHA-256: `ae1578138a66d3513b5a7e9fa0e5ce5f2ac27fb29cf72b6956c28ea1d413f336`
+- 3,412 dual-certificate replay SHA-256: `8650c226436059cf0207d78e307436902f3232d34f1d514be7ae18f089daab85`
+- Combined finite-archive theorem-result JSON SHA-256: `c1aae4d1fc342ecec468891fb441857743d55e06d6d7abe2cd6dcb733f17bbad`
+- Updated replay bundle SHA-256: `73b2022dcfffad4fb9b6625c65b21f047fe3f1ed1e9b3284812f38935d449913`
