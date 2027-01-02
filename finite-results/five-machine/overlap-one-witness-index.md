@@ -46,7 +46,7 @@ Machine labels are zero-based. T is the `triple_opt` support; S is the opposite-
 
 The table establishes that all 30 possible ordered support pairs have representative witnesses in the stored archive. It does not prove exporter completeness or that every opposing pair in the archive has overlap one. The same extraction finds 1,919 overlap-two and 291 identical-support pair occurrences; overlap one is a motif class, not a universal overlap law.
 
-This does not recover the original `UNIV_3` classifier or prove the global five-machine theorem. The separate exact necessary-stability audit still leaves 409 records not eliminated by its current pairwise and stored-triple tests; those records are not certified stable.
+This does not recover the original `UNIV_3` classifier or prove the global five-machine theorem. The separate exact necessary-stability audit still leaves 397 records not eliminated by its current pairwise and stored-triple tests; those records are not certified stable.
 
 ## Replay identities
 
