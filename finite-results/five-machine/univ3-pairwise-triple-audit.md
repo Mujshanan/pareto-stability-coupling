@@ -29,15 +29,15 @@ A contradictory-cycle example is record idx=672. Its pairwise constraints imply 
 
 ## Triple-move blockers
 
-Among the 630 records surviving pairwise compatibility, **225 feasible three-machine moves** have exact Pareto-blocker certificates:
+Among the 630 records surviving pairwise compatibility, **228 feasible three-machine moves** have exact Pareto-blocker certificates:
 
 - **165 uniform-sum blockers using the archived move:** exact duals prove g0 >= 0, g1 >= 0, and g0+g1 >= nu > 0 on the closed pairwise-feasible normalized weight polytope.
 - **38 strict-interior blockers using the archived move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
-- **22 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
+- **25 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
 
-Thus 187 uniform-sum certificates plus 38 strict-interior certificates give 225 exact triple-move blockers.
+Thus 190 uniform-sum certificates plus 38 strict-interior certificates give 228 exact triple-move blockers.
 
-The 22 alternative moves are:
+The 25 alternative moves are:
 
 | Record | Support | Replacement states | Resource totals | Lower bounds (g0,g1,g0+g1) |
 |---|---|---|---|---|
@@ -63,6 +63,9 @@ The 22 alternative moves are:
 | 20037 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (1/4,0,1/4) |
 | 32118 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
 | 6627 | (2,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
+| 37008 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
+| 34105 | (1,2,3) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 23275 | (1,2,3) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
 
 For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). Its alternative replacement on machines (2,3,4) preserves both resource totals (5,11). The gain vectors are d0=(0,0,0,0,1) and d1=(0,0,-1,0,1), with exact lower bounds (1/4,0,1/4) across the entire closed pairwise-feasible weight domain.
 
@@ -72,15 +75,15 @@ For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2)
 |---|---:|
 | Excluded by empty pairwise ratio set | 1,523 |
 | Excluded by contradictory pairwise cycle | 483 |
-| Excluded by an exact three-machine blocker | 225 |
-| Not eliminated by these tests | 405 |
+| Excluded by an exact three-machine blocker | 228 |
+| Not eliminated by these tests | 402 |
 | Total | 2,636 |
 
-Therefore 2,231 / 2,636 = 84.63% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **405 are not certified stable**; other triple- or four-machine moves may block them.
+Therefore 2,234 / 2,636 = 84.75% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **402 are not certified stable**; other triple- or four-machine moves may block them.
 
 ## Follow-on exact all-triple search
 
-A separate checkpointed vertex-screen search has processed 361 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 257,582 unique gain-pair candidates and found 22 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
+A separate checkpointed vertex-screen search has processed 387 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 285,296 unique gain-pair candidates and found 25 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
 
 ## Replay and artifact identity
 
@@ -89,25 +92,25 @@ The combined replay is standard-library only; it uses Fraction arithmetic and no
 - 1,523 empty-pair exclusions;
 - 483 exact contradictory-cycle exclusions;
 - 630 jointly pairwise-feasible records;
-- 187 uniform-sum dual certificates;
+- 190 uniform-sum dual certificates;
 - 38 strict-interior zero-face certificates.
 
 Source archive SHA-256:
 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
 
 Combined report SHA-256:
-86c4c7b199a4f73fe4a268c672476d4e726d344a00416d90bfec2161b5cbbaad
+79aafd1f0df65ce7eb997bab899f206f91f4d9d3c5ed239eebf4c27edfe13135
 
 Combined replay SHA-256:
-ec82f8d0168f1cff33431e443f8b8e0027c75297018bb6fa895d52684e990066
+7e21b3e51fe770fc947607160c6a674e59e8ced14cedcd061e29d81f6945803e
 
 Replay bundle SHA-256:
-4f767b861481a440707f12738db21aea1da02ab33e579d0bc10966a6dee9141a
+f6d284c428adb91f56075db77521e857e6a39a503cd451177173258d5e1b62b9
 
 The exact archive and replay bundle are not included in this documentation-only PR. A fresh clone needs the archive before it can reproduce the counts. The original UNIV_3 classifier/exporter semantics and search completeness remain unresolved. No full theorem closure is claimed.
 
 
-The four most recently verified alternatives complete the current set of 22:
+The seven most recently verified alternatives complete the current set of 25:
 
 | Record | Support | Replacement states | Resource totals | Lower bounds (g0,g1,g0+g1) |
 |---|---|---|---|---|
@@ -116,4 +119,13 @@ The four most recently verified alternatives complete the current set of 22:
 | 32118 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
 | 6627 | (2,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
 
-Independent verification report `univ3_new_triple_blockers_twenty_two_verified.json` has SHA-256 `99c27a7940e281edf2904ac3fbb668cf77b3a69cf7cf4631deefeedfad855585`.
+Independent verification report `univ3_new_triple_blockers_twenty_five_verified.json` has SHA-256 `5cf5d5ef61cc3fda3e165d603ca509fcf763b49b6874dd075b15e72a941debf1`.
+
+
+The three latest alternative moves were also independently replayed:
+
+| Record | Support | Replacement states | Resource totals | Lower bounds (g0,g1,g0+g1) |
+|---|---|---|---|---|
+| 37008 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
+| 34105 | (1,2,3) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 23275 | (1,2,3) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
