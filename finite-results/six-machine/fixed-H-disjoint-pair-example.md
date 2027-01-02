@@ -73,18 +73,23 @@ For each of the 20 triples \(T\), the replay enumerates every replacement tuple 
 | 345 | 111 | 0 | 0 | 0 | 0 |
 | **Total** | **1,667** |  |  |  |  |
 
-Among the 10 unordered partitions into complementary triples, exactly six admit an orientation with at least one \(G_A^0>0\) move on \(A\) and at least one \(G_B^1>0\) move on \(B\):
+Among the 10 unordered partitions into complementary triples, exactly nine admit at least one orientation with a positive \(G_A^0\) move on \(A\) and a positive \(G_B^1\) move on \(B\). The table lists all qualifying **oriented** pairs:
 
-| \(A\) | \(B\) | # \(G_A^0>0\) moves | # \(G_B^1>0\) moves | max \(G_A^0\) | max \(G_B^1\) |
+| \(A\) (positive \(G^0\)) | \(B\) (positive \(G^1\)) | # \(G_A^0>0\) moves | # \(G_B^1>0\) moves | max \(G_A^0\) | max \(G_B^1\) |
 |---|---|---:|---:|---:|---:|
 | 013 | 245 | 20 | 55 | 20 | 5 |
 | 014 | 235 | 18 | 75 | 12 | 4 |
 | 015 | 234 | 22 | 73 | 12 | 6 |
+| 145 | 023 | 16 | 59 | 8 | 4 |
+| 135 | 024 | 19 | 12 | 16 | 5 |
+| 134 | 025 | 46 | 63 | 16 | 3 |
 | 034 | 125 | 46 | 63 | 10 | 2 |
 | 035 | 124 | 14 | 12 | 10 | 5 |
 | 045 | 123 | 10 | 59 | 5 | 4 |
 
-The other four complementary partitions have no such orientation. The counts concern distinct replacement tuples, not distinct gain vectors. The coordinate maxima are separate maxima and need not be attained by the same move. The table is for this one configuration and this one weight vector only.
+The only unordered partition with no opposing orientation is \(012\mid345\). The counts concern distinct replacement tuples, not distinct gain vectors. The coordinate maxima are separate maxima and need not be attained by the same move. The table is for this one configuration and this one weight vector only.
+
+The counts concern distinct replacement tuples, not distinct gain vectors. The coordinate maxima are separate maxima and need not be attained by the same move. The table is for this one configuration and this one weight vector only.
 
 ## Exact four-machine blocker
 
@@ -111,7 +116,7 @@ Therefore this is a Pareto-positive four-machine move with gain \((0,1)\). The c
 
 ## Exhaustive local replay
 
-The accompanying standard-library script enumerates all 20 triples and all 10 complementary partitions, then all 15 four-machine coalitions and every replacement tuple from the 21-state set, retaining exactly those that preserve both resource totals. It verifies:
+The accompanying standard-library script enumerates all 20 triples and both orientations of all 10 complementary partitions, then all 15 four-machine coalitions and every replacement tuple from the 21-state set, retaining exactly those that preserve both resource totals. It verifies:
 
 - all 1,667 legal triple replacement tuples, the 20 triple sign counts, and the six opposing complementary partitions;
 - the two displayed disjoint triple moves and their exact gain vectors;
