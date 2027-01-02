@@ -38,7 +38,7 @@ All 2,636 stored \`Q,y\` entries were checked to have three distinct valid machi
 
 Among the 630 records surviving pairwise compatibility, **211** feasible triple moves are certified Pareto blockers for every strictly positive admissible weight vector. There are two exact proof forms:
 
-- **173 uniform-sum cases:** (165 archived moves plus four additional feasible replacements found by searching beyond the archived move) dual certificates prove \(g_0\ge0\), \(g_1\ge0\), and \(g_0+g_1\ge\nu>0\) on the closed pairwise-feasible normalized weight polytope.
+- **173 uniform-sum cases:** (165 archived moves plus eight independently replayed alternative feasible replacements found by searching beyond the archived move) dual certificates prove \(g_0\ge0\), \(g_1\ge0\), and \(g_0+g_1\ge\nu>0\) on the closed pairwise-feasible normalized weight polytope.
 - **38 strict-interior cases:** dual certificates prove \(g_0,g_1\ge0\) on the closed polytope. A further exact dual proves that on the zero-sum face, the largest possible minimum machine weight is at most zero. An exact positive-weight witness proves the pairwise-feasible domain itself contains strictly positive weights. Thus no strictly positive admissible weight has zero total gain, so \(g_0+g_1>0\) for every admissible weight.
 
 Both cases establish the full Pareto cone, and each rules out 4-stability for that record.
@@ -109,7 +109,7 @@ The four alternative moves below were found beyond each record's archived Q,y ca
 
 For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). The alternative replacement on machines (2,3,4) preserves both resource totals (5,11) and has gain vectors d0=(0,0,0,0,1), d1=(0,0,-1,0,1). Its three exact duals prove the full Pareto cone for every admissible positive weight vector.
 
-The independent four-record replay is included as univ3_new_triple_blockers_four_verified.json. The combined standard-library replay checks these four again as part of all 207 certificates. Combined report SHA-256: 070faf93bdb13af6a66bf4dcd088691f5734cb27664541bb8657c4ed142700f1. Combined replay SHA-256: 4a2858a315b4d8ac321b54bdf51acc46d1447b6584f11820cb44a9ac5236302e.
+The independent four-record replay is included as univ3_new_triple_blockers_four_verified.json. The combined standard-library replay checks these four again as part of all 211 certificates. Combined report SHA-256: 070faf93bdb13af6a66bf4dcd088691f5734cb27664541bb8657c4ed142700f1. Combined replay SHA-256: 4a2858a315b4d8ac321b54bdf51acc46d1447b6584f11820cb44a9ac5236302e.
 
 
 Additional alternative triple blockers discovered by the checkpointed exact vertex screen:
@@ -119,7 +119,7 @@ Additional alternative triple blockers discovered by the checkpointed exact vert
 | 37668 | (0,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
 | 37292 | (1,2,3) | ((0,3),(5,5),(5,5)) | (10,13) | (1/9,0,1/9) |
 
-The six alternative witnesses in total are now independently replayed. The combined replay bundle SHA-256 is 7d19449591408624376d233c04742b7bc2c172fb89b9ca6a656b4325f540a32a. Its standard-library replay passed all 2,636 archive records and all 209 blocker certificates. A separate all-triple candidate scan has covered 160 of the 427 previously uneliminated records (77,079 unique gain pairs) and is incomplete; this scan is not used to claim full coverage.
+The six alternative witnesses in total are now independently replayed. The combined replay bundle SHA-256 is 7d19449591408624376d233c04742b7bc2c172fb89b9ca6a656b4325f540a32a. Its standard-library replay passed all 2,636 archive records and all 211 blocker certificates. A separate all-triple candidate scan was first run against the then-current set of 427 uneliminated records. The later eight alternative blockers were found among the screened records; the scan remains incomplete and is not used to claim full coverage.
 
 
 Two more exact alternative triple moves complete the current eight-witness set:
@@ -129,4 +129,9 @@ Two more exact alternative triple moves complete the current eight-witness set:
 | 33792 | (1,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
 | 37289 | (1,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
 
-The eight alternative moves are independently replayed. Combined replay bundle SHA-256: b62fc27859767e67d93b95b6977b58a10c39f03c15847c31db5bd11857f36d7e. The exact scan over the remaining records is still partial: 201/427 records and 109,875 unique gain-pair candidates have been screened.
+The eight alternative moves are independently replayed. Combined replay bundle SHA-256: b62fc27859767e67d93b95b6977b58a10c39f03c15847c31db5bd11857f36d7e. The exact scan remains partial: 201 of the original 427-record remainder (109,875 unique gain-pair candidates) were screened; eight of those records now have independently replayed alternative blockers. The current remainder is 419, not 427.
+
+
+## Current reconciled disposition (2 January 2027)
+
+The eight alternative triple blockers supersede the earlier 203-blocker count. The current exact total is **211 excluded records**: 1,523 empty pairwise-ratio sets, 483 contradictory pairwise cycles, and 211 exact triple blockers. Therefore **419/2,636 records remain uneliminated** by these tests. This is a bookkeeping reconciliation of the successive exact replay bundles; the 419 are not certified stable. The 201-record candidate scan is a historical partial scan of the pre-update 427 remainder, not complete coverage of the current 419.
