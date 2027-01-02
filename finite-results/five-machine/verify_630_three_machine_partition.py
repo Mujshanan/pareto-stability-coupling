@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify disjoint/exhaustive class partition for the 630 pairwise-feasible records."""
-import argparse,gzip,hashlib,json
+import argparse,base64,gzip,hashlib,json,zlib
 ARCHIVE_SHA='92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f'
 EXPECTED={'uniform_stored_blockers':203,'uniform_fresh_blockers':41,'stable_at_one_positive_weight':378,'family_blocked_at_every_positive_weight':8}
 def main():
@@ -9,7 +9,8 @@ def main():
  if h!=ARCHIVE_SHA:raise SystemExit('ABSTAIN: archive hash mismatch')
  d=json.load(open(a.manifest,encoding='utf-8'))
  if d.get('archive_sha256')!=h or d.get('pairwise_feasible_count')!=630:raise SystemExit('ABSTAIN: manifest/archive mismatch')
- classes=d.get('classes')
+ try: classes=json.loads(zlib.decompress(base64.b64decode(d['classes_zlib_base64'])))
+ except Exception as e:raise SystemExit('ABSTAIN: invalid compressed class manifest: '+str(e))
  if not isinstance(classes,dict) or set(classes)!=set(EXPECTED):raise SystemExit('ABSTAIN: class keys')
  sets={}
  for name,n in EXPECTED.items():
