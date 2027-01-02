@@ -45,6 +45,47 @@ G_B^1=3(6-4)+1(3-4)+4(7-7)=5.
 \]
 Thus the configuration has disjoint complementary triple moves with gains \((20,0)\) and \((0,5)\), using the same positive weight vector.
 
+## Full triple-candidate enumeration
+
+For each of the 20 triples \(T\), the replay enumerates every replacement tuple in \(S^3\) preserving both resource totals. The table reports the number of legal replacement tuples, the number with \(G_T^0>0\), the number with \(G_T^1>0\), and the separate coordinate maxima.
+
+| Triple | Legal moves | \(G^0>0\) | \(G^1>0\) | max \(G^0\) | max \(G^1\) |
+|---|---:|---:|---:|---:|---:|
+| 012 | 36 | 18 | 18 | 12 | 3 |
+| 013 | 21 | 20 | 0 | 20 | 0 |
+| 014 | 36 | 18 | 0 | 12 | 0 |
+| 015 | 27 | 22 | 0 | 12 | 0 |
+| 023 | 87 | 69 | 59 | 10 | 4 |
+| 024 | 45 | 0 | 12 | 0 | 5 |
+| 025 | 123 | 26 | 63 | 5 | 3 |
+| 034 | 87 | 46 | 0 | 10 | 0 |
+| 035 | 25 | 14 | 0 | 10 | 0 |
+| 045 | 123 | 10 | 0 | 5 | 0 |
+| 123 | 87 | 69 | 59 | 16 | 4 |
+| 124 | 45 | 0 | 12 | 0 | 5 |
+| 125 | 123 | 42 | 63 | 8 | 2 |
+| 134 | 87 | 46 | 0 | 16 | 0 |
+| 135 | 25 | 19 | 0 | 16 | 0 |
+| 145 | 123 | 16 | 0 | 8 | 0 |
+| 234 | 135 | 40 | 73 | 4 | 6 |
+| 235 | 111 | 18 | 75 | 6 | 4 |
+| 245 | 210 | 0 | 55 | 0 | 5 |
+| 345 | 111 | 0 | 0 | 0 | 0 |
+| **Total** | **1,667** |  |  |  |  |
+
+Among the 10 unordered partitions into complementary triples, exactly six admit an orientation with at least one \(G_A^0>0\) move on \(A\) and at least one \(G_B^1>0\) move on \(B\):
+
+| \(A\) | \(B\) | # \(G_A^0>0\) moves | # \(G_B^1>0\) moves | max \(G_A^0\) | max \(G_B^1\) |
+|---|---|---:|---:|---:|---:|
+| 013 | 245 | 20 | 55 | 20 | 5 |
+| 014 | 235 | 18 | 75 | 12 | 4 |
+| 015 | 234 | 22 | 73 | 12 | 6 |
+| 034 | 125 | 46 | 63 | 10 | 2 |
+| 035 | 124 | 14 | 12 | 10 | 5 |
+| 045 | 123 | 10 | 59 | 5 | 4 |
+
+The other four complementary partitions have no such orientation. The counts concern distinct replacement tuples, not distinct gain vectors. The coordinate maxima are separate maxima and need not be attained by the same move. The table is for this one configuration and this one weight vector only.
+
 ## Exact four-machine blocker
 
 The coalition \(\{0,1,2,4\}\) starts at
@@ -70,9 +111,10 @@ Therefore this is a Pareto-positive four-machine move with gain \((0,1)\). The c
 
 ## Exhaustive local replay
 
-The accompanying standard-library script enumerates all 15 four-machine coalitions and every replacement tuple from the 21-state set, retaining exactly those that preserve both resource totals. It verifies:
+The accompanying standard-library script enumerates all 20 triples and all 10 complementary partitions, then all 15 four-machine coalitions and every replacement tuple from the 21-state set, retaining exactly those that preserve both resource totals. It verifies:
 
-- the two disjoint triple moves and their exact gain vectors;
+- all 1,667 legal triple replacement tuples, the 20 triple sign counts, and the six opposing complementary partitions;
+- the two displayed disjoint triple moves and their exact gain vectors;
 - the explicit four-machine blocker;
 - 16,651 legal four-machine replacement tuples in total;
 - 3,724 Pareto-positive four-machine replacement tuples.
