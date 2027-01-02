@@ -1,6 +1,6 @@
-# Exact witness checker for UNIV_3 triple blockers
+# Supplied-vertex checker for UNIV_3 triple-move candidates
 
-The standard-library checker `verify_triple_blockers_exact.py` validates supplied blocker witness data against the archived source records using `fractions.Fraction`.
+The standard-library checker `verify_triple_blockers_exact.py` checks the move data and the rational points supplied in `fresh_triple_search_630.json`.
 
 ## Replay
 
@@ -11,29 +11,18 @@ python verify_triple_blockers_exact.py \
   --pairwise pairwise_feasible_reconstruction.json
 ```
 
-Expected result for the current artifacts:
+For the current artifacts it checks 630 pairwise-feasible rows, 2,653 screen-passing move candidates, 4,799 exact rational vertex/move evaluations, and 2,653 supplied zero-face tests. The candidate-count fields in these 630 rows sum to 656,609.
 
-- archive SHA-256: `92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f`
-- 630 pairwise-feasible records
-- 244 records with supplied blocker moves
-- 2,653 labelled blocker moves
-- 4,799 exact vertex/move evaluations
-- 2,653 exact zero-face tests
+The 286 alternative moves in the separate 41-record fresh-search report are a subset of the screen-passing moves. The 203 archived stored moves are checked by a separate exact active-set replay. The mathematically verified blocker-record lower bound is therefore 203 + 41 = 244 records; the 2,653 screen-passing move candidates must not be reported as 2,653 independently verified blockers.
 
-The 286 moves in the separate 41-record fresh-search report are a subset of these supplied moves; the other 203 records overlap the archived stored-blocker population. This witness checker is not a replay of candidate generation.
+## What the checker verifies
 
-## Exact predicate
+For every listed candidate it checks archive binding of old states, exact preservation of both resource totals, recomputed five-coordinate gains from (H=(0,0,3,4,6,7)), and nonnegative gains at every supplied rational point. It also checks the zero-total-gain face condition on the convex hull of those supplied points.
 
-For every supplied move it checks:
+## Trust boundary
 
-1. The old states match the archived states on the listed support.
-2. Both resource totals are preserved.
-3. The two five-coordinate gain vectors recompute from (H=(0,0,3,4,6,7)).
-4. At every supplied normalized nonnegative rational vertex, both weighted gains are nonnegative.
-5. The zero-total-gain face has no strictly positive point. Since both gains are nonnegative on all vertices, this face is the convex hull of vertices where their sum is zero; it contains a strictly positive point exactly when every coordinate is positive in at least one such zero-face vertex.
+This checker does **not** regenerate or prove completeness of the pairwise-feasible polytope vertex sets. It therefore validates the supplied-point screen, not the global blocker property for all 2,653 candidates. The 203 archived stored blockers and 286 fresh alternative moves have their separate exact active-set validations as documented in the reconstruction report; do not transfer that validation to every other screen-passing candidate.
 
-## Trust boundary and limitations
+The 630-row artifact's candidate-count fields sum to 656,609. The separate 427-record fresh alternative search reports 435,206 candidates on its target set. These are different scopes. The historical 332,285/29 and 42/398 counts remain unreplayed.
 
-This checker validates the supplied rational vertices and blocker list. It does **not** independently regenerate the pairwise polytope vertices, re-enumerate all triple replacements, or prove candidate-generation completeness. The search artifact reports 656,609 candidates summed over its 630 rows; the separate 427-record fresh alternative-search report records 435,206 candidates under its explicitly stated target/search run. These are different scopes and must not be conflated.
-
-The 41 fresh alternative-blocker records and 286 labelled moves match entries in the supplied search artifact, but that matching does not establish the search's exhaustiveness. The historical 332,285/29 and 42/398 counts remain unreplayed. The 386 records not eliminated by the current pairwise/stored/fresh tests are not certified stable. Four-machine moves, exporter completeness, and global theorem transfer remain open.
+The 386 records not eliminated by the 244 verified blocker records are not certified stable. Four-machine moves, exporter completeness, and global theorem transfer remain open.
