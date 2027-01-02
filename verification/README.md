@@ -101,3 +101,56 @@ The committed source now:
 - ABSTAIN: missing inputs, incomplete enumeration, an unresolved branch, an unverified map, a timeout, or a verifier limitation.
 
 No solver status or unverified output may upgrade ABSTAIN to PASS.
+
+
+## Exact five-machine finite reconstruction (2 January 2027)
+
+The following independent checks were added to the audit branch:
+
+### MOTZKIN branch-order completeness
+
+`verify_motzkin_branch_completeness.py` reconstructs the canonical branch orders from the Lemma-1 weight cone and the identical-state permutation quotient.
+
+- 4,266 / 4,266 MOTZKIN records.
+- 4,465 / 4,465 stored branches.
+- Exact branch-order set equality for every record.
+- Zero missing, extra, or duplicate branches.
+
+This closes the stored branch-order enumeration check under the reconstructed canonical rule. The original exporter source remains unrecovered.
+
+### UNIV_3 pairwise reconstruction
+
+`verify_univ3_pairwise_exact.py` rebuilds all ten pairwise ratio sets for all 2,636 `UNIV_3` rows using exact rational intervals and multiplicative-cycle checks:
+
+- 1,523 empty pairwise sets.
+- 483 exact cycle contradictions.
+- 630 jointly pairwise-feasible records.
+- 26,360 pair constraints rebuilt.
+- The 483 contradiction products are 449 × 2, 32 × 3/2, and 2 × 4/3.
+
+### Support-size 2–5 classification on the 630 pairwise-feasible records
+
+`verify_all_support_sizes_2_to_5.py` checks all nontrivial resource-preserving moves on supports of size 2, 3, 4, and 5 at the 378 exact stable-weight witnesses:
+
+| Support | Full 630-record universe | Checked at 378 witnesses |
+|---:|---:|---:|
+| 2 | 41,212 | 24,255 |
+| 3 | 656,609 | 380,603 |
+| 4 | 5,262,195 | 3,050,827 |
+| 5 | 17,649,574 | 10,238,213 |
+| Total | 23,609,590 | 13,693,898 |
+
+Zero Pareto-improving moves were found at the 378 witnesses. The other 252 pairwise-feasible records are blocked at every admissible weight by triple moves (244 single-move blockers and 8 family-coverage Farkas certificates).
+
+### Combined finite status of the archived UNIV_3 category
+
+For the 2,636 archived `UNIV_3` rows:
+
+- 1,523 are excluded by pairwise moves.
+- 483 have no positive weight satisfying all pairwise constraints.
+- 252 pairwise-feasible rows are blocked at every admissible weight by triple-move families.
+- 378 have a positive weight with no improving move on any support size 2–5.
+
+### Remaining trust boundary
+
+These checks independently reconstruct the MOTZKIN branch cover and the finite `UNIV_3` pairwise/triple status. They do **not** recover the original exporter source or prove that all 53,130 configurations are assigned to sound, exhaustive categories. The exact operational meaning of the `UNIV_3` label, the OPT-to-raw-feasible-witness bridge, soundness/completeness of the other archive categories, and global theorem transfer remain open. The compressed archive is still absent from a clean checkout and must be imported before the local replay commands can be run.
