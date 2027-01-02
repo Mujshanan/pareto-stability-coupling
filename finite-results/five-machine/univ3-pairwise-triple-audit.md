@@ -29,10 +29,10 @@ A contradictory-cycle example is record idx=672. Its pairwise constraints imply 
 
 ## Triple-move blockers
 
-Among the 630 records surviving pairwise compatibility, **232 feasible three-machine moves** have exact Pareto-blocker certificates:
+Among the 630 records surviving pairwise compatibility, **233 feasible three-machine moves** have exact Pareto-blocker certificates:
 
 - **165 uniform-sum blockers using the archived move:** exact duals prove g0 >= 0, g1 >= 0, and g0+g1 >= nu > 0 on the closed pairwise-feasible normalized weight polytope.
-- **38 strict-interior blockers using the archived move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
+- **38 strict-interior blockers using the archived move plus one alternative strict-interior move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
 - **29 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
 
 Thus 194 uniform-sum certificates plus 38 strict-interior certificates give 232 exact triple-move blockers.
@@ -79,11 +79,11 @@ For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2)
 |---|---:|
 | Excluded by empty pairwise ratio set | 1,523 |
 | Excluded by contradictory pairwise cycle | 483 |
-| Excluded by an exact three-machine blocker | 232 |
-| Not eliminated by these tests | 398 |
+| Excluded by an exact three-machine blocker | 233 |
+| Not eliminated by these tests | 397 |
 | Total | 2,636 |
 
-Therefore 2,238 / 2,636 = 84.90% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **398 are not certified stable**; other triple- or four-machine moves may block them.
+Therefore 2,239 / 2,636 = 84.94% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **397 are not certified stable**; other triple- or four-machine moves may block them.
 
 ## Follow-on exact all-triple search
 
@@ -147,3 +147,10 @@ Independent verification report `univ3_new_triple_blockers_twenty_nine_verified.
 
 
 The final alternative move, record 21783, uses support (2,3,4) and replacement states ((0,2),(5,5),(5,5)); it preserves resource totals (10,12) and has exact lower bounds (1/7,0,1/7) on (g0,g1,g0+g1).
+
+
+## Strict-interior alternative triple blocker
+
+Record **51822** is a further exact blocker beyond the 38 archived strict-interior certificates. Its support is (0,1,3), old states ((2,2),(3,5),(4,5)), replacement states ((2,4),(3,4),(4,4)), and preserved resource totals (9,12). The two coordinate gain vectors have exact lower bounds (0,0) on the closed pairwise-feasible domain. The zero-total-gain face has boundary witness lambda=(0,0,0,0,1), while the pairwise domain has a strictly positive witness lambda=(1/6,1/6,1/6,1/6,1/3). The exact Farkas dual proves that the zero-total-gain face admits no strictly-positive weight vector, so total gain is strictly positive on the required positive domain.
+
+The strict-interior alternative search is partial: 42/398 records processed, 9,587 candidate gain pairs tested, 1,937 exact zero-face candidates checked, one strict-interior blocker certified. The 356 unprocessed records and all cases with no found move remain unresolved under this screen. The uniform-sum screen is separately complete on its 427-record target.
