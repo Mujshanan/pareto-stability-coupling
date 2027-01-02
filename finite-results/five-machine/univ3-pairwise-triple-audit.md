@@ -78,11 +78,12 @@ A separate exact vertex screen enumerated all resource-preserving four-machine r
 - 2,275,524 distinct four-machine gain-pair vectors tested;
 - 48,533 candidates had both coordinate gains nonnegative on the full closed pairwise-feasible weight polytope;
 - none had a strictly positive lower bound for total gain;
-- all 48,533 zero-total-minimum faces admitted a strictly-positive feasible weight (the first 1,539 were checked by exact LP certificates; the remaining 46,994 by an exact vertex-face criterion);
+- all 48,533 zero-total-minimum faces admitted a strictly-positive feasible weight (the first 1,539 were independently checked by rational vertex enumeration; the remaining 46,994 by the search vertex-face criterion);
 - no boundary-only zero face, no four-machine blocker of either universal-domain certificate form, and no certificate failures.
 
 This is **not** a complete test for a four-machine move that blocks only on a proper subregion or at a particular admissible weight vector. It tests the same strong uniform-domain certificate forms used in the triple audit. The result therefore gives no theorem-level stability conclusion for the 386 records. The original exporter/classifier semantics remain unresolved.
 
-- Four-machine report SHA-256: `f2fcc17833a9e8fa6442381077318ed7f08dcc23b8fd78c85eaca0577f16939a`
+- Four-machine report SHA-256: `b06f360550720675999f6eb437b35d8d4bd9b9135da97058d67a878785ae17a`
 - Four-machine script SHA-256: `2e71d632df41e02be2a68826ac733146eaf04392af9652d8b2de6a0d05078d01`
-- Updated replay bundle SHA-256: `7ed35b106d22a163698abe00e435c341905e10f968303e577cbd09430f3ae1b6`
+- Independent first-51 exact recheck script SHA-256: `ca00bbe6be14daba4b56e26df4d6c454f094c31a94e7696bffca8ab561ebc7e1`
+- Updated replay bundle SHA-256: `7e381a8e0b8b96c9eea2be12e18aba84a678eca56513975e20ac64f5db666511`
