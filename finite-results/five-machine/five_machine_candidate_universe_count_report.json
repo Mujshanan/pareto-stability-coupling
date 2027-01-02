@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "records": 630,
+  "five_machine_all_changed_candidates": 13002776,
+  "minimum_per_record": 3,
+  "maximum_per_record": 50530,
+  "method": "Exact integer dynamic programming; each position excludes its original state and the final two resource sums equal the original totals."
+}
