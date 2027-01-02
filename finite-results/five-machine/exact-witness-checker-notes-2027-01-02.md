@@ -1,6 +1,6 @@
 # Exact witness checker for UNIV_3 triple blockers
 
-The standard-library checker `verify_triple_blockers_exact.py` independently validates the supplied blocker witness data against the archived source records using `fractions.Fraction`.
+The standard-library checker `verify_triple_blockers_exact.py` validates supplied blocker witness data against the archived source records using `fractions.Fraction`.
 
 ## Replay
 
@@ -37,5 +37,3 @@ For every supplied move it checks:
 This checker validates the supplied rational vertices and blocker list. It does **not** independently regenerate the pairwise polytope vertices, re-enumerate all triple replacements, or prove candidate-generation completeness. The search artifact reports 656,609 candidates summed over its 630 rows; the separate 427-record fresh alternative-search report records 435,206 candidates under its explicitly stated target/search run. These are different scopes and must not be conflated.
 
 The 41 fresh alternative-blocker records and 286 labelled moves match entries in the supplied search artifact, but that matching does not establish the search's exhaustiveness. The historical 332,285/29 and 42/398 counts remain unreplayed. The 386 records not eliminated by the current pairwise/stored/fresh tests are not certified stable. Four-machine moves, exporter completeness, and global theorem transfer remain open.
-
-Checker SHA-256: `29eb87cf56d0aff1268286e9309105815b9c779ee9ac03db11b5c6b45e477743`.
