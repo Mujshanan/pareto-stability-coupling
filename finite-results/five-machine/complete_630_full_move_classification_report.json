@@ -1,0 +1,65 @@
+{
+  "archive_sha256": "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f",
+  "pairwise_stage": {
+    "univ3_records": 2636,
+    "empty_pair_ratio_sets": 1523,
+    "cycle_inconsistent": 483,
+    "pairwise_feasible": 630
+  },
+  "classification_of_630": {
+    "uniformly_blocked_by_one_triple_move": 244,
+    "stable_at_at_least_one_admissible_positive_weight": 378,
+    "blocked_at_every_positive_weight_by_a_triple_move_family": 8,
+    "disjoint_partition_total": 630
+  },
+  "uniform_triple_blockers": {
+    "archived_stored_records": 203,
+    "fresh_alternative_records": 41,
+    "fresh_alternative_moves": 286,
+    "total_moves_replayed": 489,
+    "exact_vertices": 561,
+    "active_sets": 1362854,
+    "failures": 0,
+    "fresh_candidate_universe": 435206
+  },
+  "stable_weight_witnesses": {
+    "records": 378,
+    "triple_move_checks": 380603,
+    "four_machine_move_checks": 2362386,
+    "five_machine_move_checks": 7543734,
+    "total_move_checks": 10286723,
+    "improving_violations": 0
+  },
+  "family_coverage_farkas": {
+    "records": 8,
+    "exact_identities": 8,
+    "forced_gain_vectors": 786,
+    "constraint_rows": 955,
+    "triple_replacements_enumerated": 8227,
+    "failures": 0
+  },
+  "four_machine_universe": {
+    "candidate_replacements": 4072613,
+    "exact_vertices": 1661,
+    "active_sets": 3138844,
+    "nonnegative_vertex_passes": 148035,
+    "uniform_blocker_moves": 11609,
+    "uniform_blocker_records": 213,
+    "new_records_beyond_triple_blockers": 0
+  },
+  "five_machine_universe": {
+    "candidate_replacements": 13002776,
+    "minimum_per_record": 3,
+    "maximum_per_record": 50530,
+    "count_method": "exact integer dynamic programming"
+  },
+  "scope": {
+    "claim": "The 630 pairwise-feasible records are classified under the declared resource-preserving move universe of sizes two through five. 244 have a uniform triple blocker; 8 have a family of triple blockers covering every admissible positive weight; 378 have a supplied admissible positive weight stable against every move size two through five.",
+    "limitations": [
+      "The classification is conditional on the recovered finite archive and its pairwise-feasible universe.",
+      "Archive exporter completeness remains open.",
+      "The historical 332285/29 and 42/398 searches remain unreplayed.",
+      "This does not prove a theorem for configurations outside the finite archive."
+    ]
+  }
+}
