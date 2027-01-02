@@ -119,7 +119,30 @@ The accompanying standard-library script enumerates all 20 triples and all 10 co
 - 16,651 legal four-machine replacement tuples in total;
 - 3,724 Pareto-positive four-machine replacement tuples.
 
-The per-coalition counts are printed by the script. This is a finite check of this one configuration, not an exhaustive classification of all six-machine configurations or all positive weights.
+The complete four-machine enumeration by coalition is:
+
+| Coalition | Legal moves | Pareto-positive |
+|---|---:|---:|
+| 0123 | 532 | 465 |
+| 0124 | 346 | 87 |
+| 0125 | 904 | 518 |
+| 0134 | 532 | 87 |
+| 0135 | 146 | 126 |
+| 0145 | 904 | 34 |
+| 0234 | 1,113 | 418 |
+| 0235 | 1,076 | 521 |
+| 0245 | 2,100 | 76 |
+| 0345 | 1,076 | 47 |
+| 1234 | 1,113 | 358 |
+| 1235 | 1,076 | 639 |
+| 1245 | 2,100 | 136 |
+| 1345 | 1,076 | 79 |
+| 2345 | 2,557 | 133 |
+| **Total** | **16,651** | **3,724** |
+
+Every four-machine coalition has at least one Pareto-positive replacement in this configuration; the minimum count is 34 for coalition 0145. This is stronger than the single explicit blocker needed to reject 4-stability here.
+
+This is a finite check of this one configuration, not an exhaustive classification of all six-machine configurations or all positive weights.
 
 Run:
 \[
