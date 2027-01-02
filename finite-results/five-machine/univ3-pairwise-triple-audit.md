@@ -1,118 +1,100 @@
-# UNIV_3: exact pairwise and stored-triple audit
+# UNIV_3: exact pairwise and triple-move audit
 
-**Date:** 1 January 2027  
-**Scope:** bounded audit of the 2,636 five-machine archive records tagged \`UNIV_3\`; not a proof of the complete five-machine theorem.
+**Date:** 2 January 2027  
+**Scope:** bounded audit of the 2,636 five-machine archive records tagged UNIV_3. This is not a proof of the complete five-machine theorem.
 
-## Model-level premise
+## Model and stability test
 
-The repository model defines 4-stability by forbidding Pareto-positive, resource-preserving reallocations on coalitions of at most four machines. Therefore every feasible two-machine or three-machine move is a necessary stability test.
+The repository model defines 4-stability by forbidding Pareto-positive, resource-preserving reallocations on coalitions of at most four machines. A move with weighted gains g0 and g1 blocks exactly when g0 >= 0, g1 >= 0, and g0+g1 > 0.
 
-For a two-machine move on \(i,j\), write the coordinate payoff changes as \((a,c)\) on \(i\) and \((b,d)\) on \(j\). With \(q=\lambda_i/\lambda_j>0\), the move blocks exactly when
-\[
-aq+b\ge0,\qquad cq+d\ge0,\qquad (a+c)q+(b+d)>0.
-\]
-All interval endpoints and all subsequent compatibility products were evaluated with exact rational arithmetic.
+For a two-machine move on i,j, write the coordinate payoff changes as (a,c) on i and (b,d) on j. With q=lambda_i/lambda_j > 0, the move blocks exactly when
+- a q + b >= 0,
+- c q + d >= 0,
+- (a+c)q + (b+d) > 0.
+
+All interval endpoints, multiplicative-cycle products, and certificate identities below are checked with exact rational arithmetic.
 
 ## Pairwise ratio audit
 
-For each of the 2,636 \`UNIV_3\` records, all resource-preserving moves on each of the ten labelled machine pairs were enumerated.
+For each of the 2,636 UNIV_3 records, every resource-preserving move on each of the ten labelled machine pairs was enumerated.
 
 | Result | Records |
 |---|---:|
 | At least one pair has no admissible positive weight ratio | 1,523 |
 | Every pair is individually feasible, but an exact multiplicative cycle is contradictory | 483 |
 | All ten pairwise ratio constraints are jointly feasible | 630 |
-| **Total** | **2,636** |
+| Total | 2,636 |
 
-A contradictory-cycle example is record \`idx=672\`. Its pairwise constraints imply
-\[
-\lambda_4\le\lambda_2,\qquad
-\lambda_3\le\lambda_4,\qquad
-\lambda_2\le\tfrac12\lambda_3.
-\]
-The directed cycle \(2\to4\to3\to2\) has multiplier product \(1/2\), impossible for positive weights.
+A contradictory-cycle example is record idx=672. Its pairwise constraints imply lambda_4 <= lambda_2, lambda_3 <= lambda_4, and lambda_2 <= (1/2)lambda_3. The directed cycle 2 -> 4 -> 3 -> 2 has product 1/2, impossible for positive weights.
 
-## Stored three-machine moves
+## Triple-move blockers
 
-All 2,636 stored \`Q,y\` entries were checked to have three distinct valid machine indices, valid replacement states, a nonidentity move, and exact preservation of both aggregate resource totals.
+Among the 630 records surviving pairwise compatibility, **218 feasible three-machine moves** have exact Pareto-blocker certificates:
 
-Among the 630 records surviving pairwise compatibility, **211** feasible triple moves are certified Pareto blockers for every strictly positive admissible weight vector. There are two exact proof forms:
+- **165 uniform-sum blockers using the archived move:** exact duals prove g0 >= 0, g1 >= 0, and g0+g1 >= nu > 0 on the closed pairwise-feasible normalized weight polytope.
+- **38 strict-interior blockers using the archived move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
+- **15 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
 
-- **173 uniform-sum cases:** (165 archived moves plus eight independently replayed alternative feasible replacements found by searching beyond the archived move) dual certificates prove \(g_0\ge0\), \(g_1\ge0\), and \(g_0+g_1\ge\nu>0\) on the closed pairwise-feasible normalized weight polytope.
-- **38 strict-interior cases:** dual certificates prove \(g_0,g_1\ge0\) on the closed polytope. A further exact dual proves that on the zero-sum face, the largest possible minimum machine weight is at most zero. An exact positive-weight witness proves the pairwise-feasible domain itself contains strictly positive weights. Thus no strictly positive admissible weight has zero total gain, so \(g_0+g_1>0\) for every admissible weight.
+Thus 180 uniform-sum certificates plus 38 strict-interior certificates give 218 exact triple-move blockers.
 
-Both cases establish the full Pareto cone, and each rules out 4-stability for that record.
+The 15 alternative moves are:
 
-For record \`idx=961\`:
-- support: \(Q=(2,3,4)\);
-- old states: \(((0,5),(0,5),(2,2))\);
-- new states: \(((0,4),(0,4),(2,4))\);
-- both resource totals remain \((2,12)\);
-- gain vectors:
-  \[
-  d^0=(0,0,0,0,0),\qquad d^1=(0,0,-1,-1,3).
-  \]
-The pairwise constraints force \(\lambda_2=\lambda_3=\lambda_4\), and \(\lambda_0,\lambda_1\le\lambda_4\). Under \(\sum_i\lambda_i=1\), \(\lambda_4\ge1/5\), so this move has weighted gain
-\[
-(0,-\lambda_2-\lambda_3+3\lambda_4)=(0,\lambda_4)\succeq(0,1/5).
-\]
-
-For the 173 uniform-sum cases, the report stores three exact rational dual decompositions:
-\[
-d^c=A^{\mathsf T}\mu_c+\nu_c\mathbf1+s_c,\qquad c\in\{0,1,0+1\},
-\]
-with \(\mu_c\le0\), \(s_c\ge0\), \(\nu_0,\nu_1\ge0\), and \(\nu_{0+1}>0\). Here \(A\lambda\le0\) are the pairwise ratio inequalities, so \(d^{c\mathsf T}\lambda\ge\nu_c\) on the closed normalized domain.
-
-For each of the 38 strict-interior cases, the report stores two duals for \(d^0,d^1\), an exact zero-sum boundary weight, an exact strictly-positive feasible weight, and a Farkas dual for the auxiliary problem maximizing \(\delta\) subject to \(A\lambda\le0\), \(\mathbf1^{\mathsf T}\lambda=1\), \((d^0+d^1)^{\mathsf T}\lambda=0\), and \(0\le\delta\le\lambda_i\) for every machine. The dual proves \(\delta\le0\); together with \(\delta\ge0\), no strictly-positive point lies on the zero-sum face.
-
-| Disposition | Records |
-|---|---:|
-| Excluded by empty pairwise ratio set | 1,523 |
-| Excluded by contradictory pairwise cycle | 483 |
-| Excluded by an exact three-machine blocker | 211 |
-| Not eliminated by these tests | 419 |
-
-The remaining 419 are **not** certified stable; other triple- or four-machine moves may block them. The 2,217 exclusions are exact under the repository's at-most-four-machine stability definition. The full \`UNIV_3\` classifier/exporter semantics and global five-machine theorem remain open.
-
-## Artifact identity and trust boundary
-
-The source archive used for this audit has SHA-256:
-
-\`92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f\`
-
-The exact blocker report has SHA-256:
-
-\`128710205b28ada608a14a405605fcf255952b0f1dd14acd5d0bd7f4ca92849f\`
-
-The joint pairwise-feasibility report has SHA-256:
-
-\`f9b6336106eb954ee4c851cd5106d8673b81cb244c085e77448dd95457e9790a\`
-
-A replay bundle containing the exact source archive and verifier scripts was run successfully without SciPy. Its SHA-256 is b62fc27859767e67d93b95b6977b58a10c39f03c15847c31db5bd11857f36d7e. It verifies the archive hash, all 2,636 resource-valid stored moves, the 1,523 empty-pair exclusions, the 483 contradictory-cycle exclusions, the 630 jointly feasible records, and all 211 exact Pareto-blocker certificates, including 38 strict-interior zero-face proofs and six alternative feasible three-machine replacements.
-
-**Repository limitation:** the compressed archive and replay package are not added by this documentation-only change. A fresh clone still needs the exact source archive before it can reproduce these counts. This audit also does not recover the original \`UNIV_3\` exporter or prove completeness of its search.
-
-
-A strict-interior example is record \`idx=6840\`: the zero-sum face contains the boundary weight \(\lambda=(0,0,0,0,1)\), but the exact dual proves no zero-sum feasible weight can have all components positive. The pairwise-feasible domain contains the strictly positive witness \(\lambda=(1/5,1/5,1/5,1/5,1/5)\); hence the stored triple move has positive total gain at every strictly positive admissible weight.
-
-
-### Four additional feasible triple replacements
-
-The four alternative moves below were found beyond each record's archived Q,y candidate. Their feasibility and the three exact dual identities were independently replayed against the archived configuration. The exact lower bounds on (g0,g1,g0+g1) are:
-
-| Record | Support | Replacement states | Resource totals | Lower bounds |
+| Record | Support | Replacement states | Resource totals | Lower bounds (g0,g1,g0+g1) |
 |---|---|---|---|---|
 | 997 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (1/4,0,1/4) |
 | 3867 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (1/4,0,1/4) |
 | 5613 | (2,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
 | 5976 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
+| 37668 | (0,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 37292 | (1,2,3) | ((0,3),(5,5),(5,5)) | (10,13) | (1/9,0,1/9) |
+| 33792 | (1,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 37289 | (1,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
+| 6792 | (1,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
+| 32976 | (2,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 32279 | (1,3,4) | ((0,2),(5,5),(5,5)) | (10,12) | (1/7,0,1/7) |
+| 32282 | (1,2,3) | ((0,2),(5,5),(5,5)) | (10,12) | (1/9,0,1/9) |
+| 39672 | (0,1,2) | ((0,4),(0,2),(5,5)) | (5,11) | (3/14,0,3/14) |
+| 33627 | (2,3,4) | ((0,3),(5,5),(5,5)) | (10,13) | (1/7,0,1/7) |
+| 22962 | (1,3,4) | ((0,4),(0,2),(5,5)) | (5,11) | (3/13,0,3/13) |
 
-For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). The alternative replacement on machines (2,3,4) preserves both resource totals (5,11) and has gain vectors d0=(0,0,0,0,1), d1=(0,0,-1,0,1). Its three exact duals prove the full Pareto cone for every admissible positive weight vector.
+For example, record idx=997 has archived machine states ((0,0),(0,0),(0,5),(1,2),(4,4)). Its alternative replacement on machines (2,3,4) preserves both resource totals (5,11). The gain vectors are d0=(0,0,0,0,1) and d1=(0,0,-1,0,1), with exact lower bounds (1/4,0,1/4) across the entire closed pairwise-feasible weight domain.
 
-The successive alternative-witness replays are historical checkpoints: four alternatives first raised the interim total, then six, then eight. The current eight-witness set is independently replayed in the final combined standard-library bundle (SHA-256 `b62fc27859767e67d93b95b6977b58a10c39f03c15847c31db5bd11857f36d7e`). The final bundle checks all 2,636 archive records and all **211 blocker certificates**. Earlier interim totals of 207 and 209 certificates, and their corresponding replay hashes, are superseded.
+## Current disposition
 
-The exact all-triple candidate scan remains partial. It screened 201 of the original 427-record remainder (109,875 unique gain-pair candidates); the eight later alternative blockers were found among those screened records. It does not cover the current 419-record remainder and is not used to claim full coverage.
+| Disposition | Records |
+|---|---:|
+| Excluded by empty pairwise ratio set | 1,523 |
+| Excluded by contradictory pairwise cycle | 483 |
+| Excluded by an exact three-machine blocker | 218 |
+| Not eliminated by these tests | 412 |
+| Total | 2,636 |
 
-## Current reconciled disposition (2 January 2027)
+Therefore 2,224 / 2,636 = 84.37% of the archived records are ruled out as 4-stable under the repository's at-most-four-machine coalition definition. The remaining **412 are not certified stable**; other triple- or four-machine moves may block them.
 
-The eight alternative triple blockers supersede the earlier 203-blocker count. The current exact total is **211 excluded records**: 1,523 empty pairwise-ratio sets, 483 contradictory pairwise cycles, and 211 exact triple blockers. Therefore **419/2,636 records remain uneliminated** by these tests. This is a bookkeeping reconciliation of the successive exact replay bundles; the 419 are not certified stable. The 201-record candidate scan is a historical partial scan of the pre-update 427 remainder, not complete coverage of the current 419.
+## Follow-on exact all-triple search
+
+A separate checkpointed vertex-screen search has processed 266 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 165,572 unique gain-pair candidates and found 15 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
+
+## Replay and artifact identity
+
+The combined replay is standard-library only; it uses Fraction arithmetic and no SciPy or optimization solver. It passed:
+- all 2,636 archive records and stored move validity/resource checks;
+- 1,523 empty-pair exclusions;
+- 483 exact contradictory-cycle exclusions;
+- 630 jointly pairwise-feasible records;
+- 180 uniform-sum dual certificates;
+- 38 strict-interior zero-face certificates.
+
+Source archive SHA-256:
+92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
+
+Combined report SHA-256:
+49bc0f459985bab023828118dadfe39d10506264d5a7c6f274d76d117816a76e
+
+Combined replay SHA-256:
+e2211c7cc3adf0368263ba340bf92f1abae6285205d4470cc61cdbb92c12a089
+
+Replay bundle SHA-256:
+83b3295d4a0919c26e64a08c5521fcf3b7ca88c9319e41b11ffc252a01292b08
+
+The exact archive and replay bundle are not included in this documentation-only PR. A fresh clone needs the archive before it can reproduce the counts. The original UNIV_3 classifier/exporter semantics and search completeness remain unresolved. No full theorem closure is claimed.
