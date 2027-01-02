@@ -32,10 +32,11 @@ A contradictory-cycle example is record idx=672. Its pairwise constraints imply 
 Among the 630 records surviving pairwise compatibility, **233 feasible three-machine moves** have exact Pareto-blocker certificates:
 
 - **165 uniform-sum blockers using the archived move:** exact duals prove g0 >= 0, g1 >= 0, and g0+g1 >= nu > 0 on the closed pairwise-feasible normalized weight polytope.
-- **38 strict-interior blockers using the archived move plus one alternative strict-interior move:** exact duals prove g0,g1 >= 0 on the closed polytope. A further Farkas dual proves that the zero-total-gain face has no strictly positive admissible weight. An exact positive weight witness proves the pairwise-feasible domain itself has strictly positive points.
+- **38 archived strict-interior blockers:** exact duals prove g0,g1 >= 0 on the closed polytope and a Farkas dual proves the zero-total-gain face has no strictly positive admissible weight.
+- **1 alternative strict-interior blocker:** record 51822 uses a different feasible triple move; its exact coordinate lower bounds are (0,0), the zero-sum face witness is lambda=(0,0,0,0,1), and a positive-domain witness is lambda=(1/6,1/6,1/6,1/6,1/3). The exact Farkas dual rules out a strictly-positive zero-sum weight.
 - **29 additional uniform-sum blockers using alternative feasible moves:** these moves differ from the archived Q,y candidate. Each has exact rational lower bounds (nu0,nu1,nuSum) with nu0 >= 0, nu1 >= 0, and nuSum > 0.
 
-Thus 194 uniform-sum certificates plus 38 strict-interior certificates give 232 exact triple-move blockers.
+Thus 194 uniform-sum certificates plus 39 strict-interior certificates give 233 exact triple-move blockers.
 
 The 29 alternative moves are:
 
@@ -87,7 +88,7 @@ Therefore 2,239 / 2,636 = 84.94% of the archived records are ruled out as 4-stab
 
 ## Follow-on exact all-triple search
 
-A separate checkpointed vertex-screen search has processed 427 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 332,285 unique gain-pair candidates and found 29 alternative uniform-sum blockers, all independently replayed. The screen remains incomplete, currently detects the uniform-sum proof form only, and does not constitute full three-machine or any four-machine coverage. No-finding records are not stability certificates.
+A separate checkpointed vertex-screen search has processed 427 of the original 427 pairwise-feasible records that were not eliminated by the first 203 certificates. It tested 332,285 unique gain-pair candidates and found 29 alternative uniform-sum blockers, all independently replayed. This uniform-sum screen is complete over its declared 427-record target and detects only the uniform-sum proof form. A separate strict-interior screen has processed 42/398 currently uneliminated records (9,587 gain pairs, 1,937 exact zero-face candidates) and found the one additional certificate above; that search is incomplete. Neither screen covers four-machine moves, and no-finding records are not stability certificates.
 
 ## Replay and artifact identity
 
@@ -97,19 +98,19 @@ The combined replay is standard-library only; it uses Fraction arithmetic and no
 - 483 exact contradictory-cycle exclusions;
 - 630 jointly pairwise-feasible records;
 - 194 uniform-sum dual certificates;
-- 38 strict-interior zero-face certificates.
+- 39 strict-interior zero-face certificates (38 archived moves plus the alternative move at idx=51822).
 
 Source archive SHA-256:
 92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f
 
 Combined report SHA-256:
-28bf82fd40afb381769349cc63bb526c2da93e8ba5b6244a5061669a1502e4fd
+f65e33bf8891749cc572d746bccfc1a12a2e4e8570d469ca67f9b309a46833cf
 
 Combined replay SHA-256:
-f5c71df629c399b0fca8a573994d6ebfcc405b29b1ea17371eca3ff5e8aa0764
+4f80898912e9669c3d46b9980aba7a5e9e2c525e7f5cf15feeaf513add500455
 
 Replay bundle SHA-256:
-fc6b503aeed128dd90716cfb9b0b339ef23539ea3e624a92ec65a55fa10764cb
+b308e9f66542d2b7c40a9972bae2a01517886fd14ac176396f20cc3186c0f2cc
 
 The exact archive and replay bundle are not included in this documentation-only PR. A fresh clone needs the archive before it can reproduce the counts. The original UNIV_3 classifier/exporter semantics and search completeness remain unresolved. No full theorem closure is claimed.
 
@@ -154,3 +155,6 @@ The final alternative move, record 21783, uses support (2,3,4) and replacement s
 Record **51822** is a further exact blocker beyond the 38 archived strict-interior certificates. Its support is (0,1,3), old states ((2,2),(3,5),(4,5)), replacement states ((2,4),(3,4),(4,4)), and preserved resource totals (9,12). The two coordinate gain vectors have exact lower bounds (0,0) on the closed pairwise-feasible domain. The zero-total-gain face has boundary witness lambda=(0,0,0,0,1), while the pairwise domain has a strictly positive witness lambda=(1/6,1/6,1/6,1/6,1/3). The exact Farkas dual proves that the zero-total-gain face admits no strictly-positive weight vector, so total gain is strictly positive on the required positive domain.
 
 The strict-interior alternative search is partial: 42/398 records processed, 9,587 candidate gain pairs tested, 1,937 exact zero-face candidates checked, one strict-interior blocker certified. The 356 unprocessed records and all cases with no found move remain unresolved under this screen. The uniform-sum screen is separately complete on its 427-record target.
+
+
+Strict-interior alternative search artifacts: checkpoint SHA-256 `1286681257f933e5864e2bc815d23b041e6be9a5a2c5091797d5af03e8ccc51f`; search script SHA-256 `128640d6c690b43506218d70863debc9ea3ca1b27a866cbc0c1ff895a7a325b9`. The combined standard-library replay remains the acceptance check; the search script uses SciPy only to propose candidate duals.
