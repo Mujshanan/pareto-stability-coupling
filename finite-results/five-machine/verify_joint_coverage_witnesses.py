@@ -38,10 +38,10 @@ def main():
                     raise SystemExit(f"ABSTAIN: malformed/duplicate archive index at line {line_no}")
                 archive[idx]=rec
     data=json.load(open(a.witnesses,encoding="utf-8"))
-    if data.get("archive_sha256")!=h or data.get("record_count")!=348:
+    if data.get("archive_sha256")!=h or data.get("record_count")!=378:
         raise SystemExit("ABSTAIN: witness manifest/archive identity or count mismatch")
     rays=data.get("rays"); assignments=data.get("assignments")
-    if not isinstance(rays,list) or not isinstance(assignments,list) or len(assignments)!=348:
+    if not isinstance(rays,list) or not isinstance(assignments,list) or len(assignments)!=378:
         raise SystemExit("ABSTAIN: malformed witness manifest")
     rows=[]
     for idx,k in assignments:
@@ -49,7 +49,7 @@ def main():
             raise SystemExit("ABSTAIN: malformed ray assignment")
         rows.append([idx,*rays[k]])
     ids=[r[0] for r in rows]
-    if len(set(ids))!=348:
+    if len(set(ids))!=378:
         raise SystemExit("ABSTAIN: duplicate witness record")
     groups={}
     for t in itertools.product(STATES,repeat=3):
@@ -85,14 +85,14 @@ def main():
                 if x>=0 and y>=0 and x+y>0:
                     raise SystemExit(f"FAIL {idx}: improving triple move {support}, {old} -> {new}")
         total_candidates+=count
-    unresolved=data.get("unresolved_records")
-    if not isinstance(unresolved,list) or len(unresolved)!=38 or set(ids)&set(unresolved):
-        raise SystemExit("ABSTAIN: unresolved-record partition malformed")
+    family=data.get("family_covered_records")
+    if not isinstance(family,list) or len(family)!=8 or set(ids)&set(family) or len(set(family))!=8:
+        raise SystemExit("ABSTAIN: family-covered record partition malformed")
     result={"status":"PASS","archive_sha256":h,"witness_records":len(rows),
             "candidate_moves_checked":total_candidates,"strict_domain_checks":len(rows),
-            "unresolved_records":len(unresolved),
-            "claim":"Each listed record has one strictly admissible positive weight at which no move in the declared 3-machine replacement universe is Pareto-improving.",
-            "nonclaim":"This does not establish stability for every weight, does not prove coverage on the 38 unresolved records, and does not cover four-machine moves."}
+            "family_covered_records":len(family),
+            "claim":"Each listed witness record has one strictly admissible positive weight at which no move in the declared 3-machine replacement universe is Pareto-improving.",
+            "nonclaim":"This does not establish stability at every weight on the 378 witness records; the 8 family-covered records are certified separately by exact Farkas certificates; four-machine moves remain outside scope."}
     json.dump(result,open(a.output,"w",encoding="utf-8"),indent=2)
     print(json.dumps(result,indent=2))
 
