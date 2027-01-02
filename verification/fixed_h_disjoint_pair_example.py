@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact finite replay for one fixed-H six-machine opposing-triple example.
 
-Uses only the Python standard library. It verifies two disjoint triple moves
-and enumerates every legal replacement on every four-machine coalition.
+Uses only the Python standard library. It enumerates all legal triple moves,
+all complementary opposing-triple candidates, and all four-machine moves.
 """
 from itertools import combinations, product
 
@@ -28,9 +28,18 @@ def check_legal(indices, replacement):
     assert sum(s for _, s in old) == sum(s for _, s in replacement)
 
 
-def check_triple(indices, replacement, expected_gain):
-    check_legal(indices, replacement)
-    assert gain(indices, replacement) == expected_gain
+def enumerate_triple_moves(indices):
+    old = tuple(CONFIG[i] for i in indices)
+    old_r = sum(r for r, _ in old)
+    old_s = sum(s for _, s in old)
+    moves = []
+    for replacement in product(STATES, repeat=3):
+        if sum(r for r, _ in replacement) != old_r:
+            continue
+        if sum(s for _, s in replacement) != old_s:
+            continue
+        moves.append((*gain(indices, replacement), replacement))
+    return moves
 
 
 def enumerate_four_machine_moves():
@@ -59,16 +68,51 @@ def enumerate_four_machine_moves():
 
 
 def main():
-    check_triple(
-        (0, 1, 3),
-        ((0, 5), (5, 5), (0, 5)),
-        (20, 0),
-    )
-    check_triple(
-        (2, 4, 5),
-        ((0, 4), (0, 2), (5, 5)),
-        (0, 5),
-    )
+    # Exact examples with disjoint supports.
+    A = (0, 1, 3)
+    move_A = ((0, 5), (5, 5), (0, 5))
+    assert gain(A, move_A) == (20, 0)
+    check_legal(A, move_A)
+
+    B = (2, 4, 5)
+    move_B = ((0, 4), (0, 2), (5, 5))
+    assert gain(B, move_B) == (0, 5)
+    check_legal(B, move_B)
+
+    # Enumerate every legal triple move for each of the 20 triples.
+    triple_rows = {}
+    total_triple_moves = 0
+    for indices in combinations(range(6), 3):
+        moves = enumerate_triple_moves(indices)
+        positive0 = [m for m in moves if m[0] > 0]
+        positive1 = [m for m in moves if m[1] > 0]
+        max0 = max(m[0] for m in moves)
+        max1 = max(m[1] for m in moves)
+        triple_rows[indices] = (len(moves), len(positive0), len(positive1),
+                                max0, max1)
+        total_triple_moves += len(moves)
+
+    # Unordered complementary partitions; orient each by G0 on A, G1 on B.
+    candidates = []
+    for A0 in combinations(range(6), 3):
+        B0 = tuple(i for i in range(6) if i not in A0)
+        if A0 > B0:
+            continue
+        arow = triple_rows[A0]
+        brow = triple_rows[B0]
+        if arow[1] and brow[2]:
+            candidates.append((A0, B0, arow[1], brow[2], arow[3], brow[4]))
+
+    expected = [
+        ((0, 1, 3), (2, 4, 5), 20, 55, 20, 5),
+        ((0, 1, 4), (2, 3, 5), 18, 75, 12, 4),
+        ((0, 1, 5), (2, 3, 4), 22, 73, 12, 6),
+        ((0, 3, 4), (1, 2, 5), 46, 63, 10, 2),
+        ((0, 3, 5), (1, 2, 4), 14, 12, 10, 5),
+        ((0, 4, 5), (1, 2, 3), 10, 59, 5, 4),
+    ]
+    assert total_triple_moves == 1667
+    assert candidates == expected
 
     # A four-machine Pareto-positive blocker.
     blocker_indices = (0, 1, 2, 4)
@@ -81,9 +125,11 @@ def main():
     assert legal == 16651
     assert blocking == 3724
 
-    print("fixed H opposing-triple example: PASS")
-    print("A=(0,1,3), gain=(20,0)")
-    print("B=(2,4,5), gain=(0,5)")
+    print("fixed H triple and four-machine replay: PASS")
+    print(f"legal triple replacement tuples={total_triple_moves}")
+    print("complementary opposing candidates:")
+    for row in candidates:
+        print(row)
     print("four-machine blocker=(0,1,2,4), gain=(0,1)")
     print(f"four-machine coalitions={len(rows)}")
     print(f"legal four-machine replacements={legal}")
