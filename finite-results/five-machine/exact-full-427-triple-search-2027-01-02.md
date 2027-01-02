@@ -1,19 +1,14 @@
-# Exhaustive exact triple search over the 427-record target
+# Exact positive-domain triple search over all 427 records
 
 **Archive SHA-256:** `92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f`
 
-The exact search covers all 427 pairwise-feasible records not eliminated by the 203 archived stored-move blockers. It regenerates pairwise ratio constraints, enumerates every vertex of each closed normalized pairwise-feasible polytope by exact rational active-set solving, and tests every move in the declared ordered triple replacement universe.
+The exhaustive search was upgraded from a closed-cone zero-face test to an exact positive-domain test. It encodes every strict condition: each weight `lambda_i > 0` and every open lower/upper endpoint in the ten pairwise ratio intervals.
 
-## Declared candidate universe
+## Exact method for the zero-gain face
 
-- All 10 labelled three-machine supports among five machines.
-- Every ordered replacement triple from `S^3), where `S={(r,s):0<=r<=s<=5}`.
-- Both resource totals preserved exactly.
-- Identity replacement excluded.
+For a candidate move, first require both coordinate gains to be nonnegative on every vertex of the closed pairwise-feasible polytope. Let `Z` be the vertices where their sum is zero. The zero-gain face is `conv(Z)`. Let `s_k(lambda)>0` range over all strict domain conditions (positive coordinates and open ratio endpoints). A strictly positive admissible zero-gain point exists exactly when, for every `s_k`, at least one vertex in `Z` has `s_k>0): averaging all vertices in `Z` then satisfies every strict inequality simultaneously. Thus a move blocks the entire positive domain exactly when at least one strict form vanishes on every zero-face vertex (or `Z` is empty). All checks are rational.
 
-The exact regenerated candidate count is **435,206**.
-
-## Exact results
+## Results
 
 | Quantity | Result |
 |---|---:|
@@ -21,15 +16,14 @@ The exact regenerated candidate count is **435,206**.
 | Candidate replacements | 435,206 |
 | Exact vertices | 1,276 |
 | Active sets solved | 2,008,946 |
-| Records with a verified blocker | 41 |
+| Strict forms checked across records | 2,292 |
+| Uniform blocker records | 41 |
 | Labelled blocker moves | 286 |
 
-The 41 records and all 286 moves match the previous fresh-search report exactly: zero record-set mismatches, zero move-set mismatches, and zero candidate-count mismatches on those 41 records. The full exact replay found no additional blocker records or moves in the declared universe.
+The positive-domain test returns exactly the same 41 records and 286 moves as the previous closed-cone search: zero record/move set differences. No extra blockers arise from open endpoints.
 
-## Predicate and limitations
+## Remaining logical boundary
 
-A move is counted only if both weighted gain coordinates are nonnegative at every exact vertex of the closed pairwise-feasible polytope and the zero-total-gain face contains no strictly positive weight. This is a sufficient closed-cone certificate. Because it uses the closed polytope, it can be conservative at open endpoints; failure to find such a certificate does not establish stability on the positive domain.
+This searches for a **single move that blocks every feasible positive weight**. It does not rule out a covering family of different moves that blocks different regions of the weight domain. The 386 records without a uniform blocker are therefore not certified stable. Four-machine moves, archive exporter completeness, and global theorem transfer remain open.
 
-The 386 records without a certified blocker under this test are **not certified stable**. Four-machine moves, exporter completeness, and global theorem transfer remain open.
-
-The replay was run in 29 contiguous batches. The detailed batch JSON hashes and aggregate counts are recorded in the local `exact_full_427_triple_search_report.json` artifact.
+The local run used 29 contiguous batches; per-batch hashes are in `exact_positive_domain_427_report.json`.
