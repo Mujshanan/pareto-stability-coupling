@@ -3,6 +3,10 @@
 import argparse, gzip, hashlib, itertools, json
 from fractions import Fraction as F
 from verify_244_blockers_exact import H, STATES, pair_allowed
+try:
+    from verify_244_blockers_exact import exact_vertices
+except ImportError:
+    from verify_244_blockers_exact import vertices_exact as exact_vertices
 
 ARCHIVE_SHA = "92b0cafc3b7793e2e81de3da7b78817c8b1dc50fb6b2c42c128cefd991480b6f"
 
@@ -26,6 +30,20 @@ def forced_rows(ms):
             if not any(g0) and any(g1): forced.add(tuple(g1))
             elif any(g0) and not any(g1): forced.add(tuple(g0))
     return forced,candidate_count
+
+def strict_forms(ms):
+    forms=[]
+    for i in range(5):
+        row=[F(0)]*5; row[i]=F(1); forms.append(row)
+    for (i,j) in itertools.combinations(range(5),2):
+        parts=pair_allowed(tuple(ms[i]),tuple(ms[j]))
+        if len(parts)!=1: raise ValueError("non-singleton pair interval")
+        (lo,lo_closed),(hi,hi_closed)=parts[0]
+        if lo>0 and not lo_closed:
+            row=[F(0)]*5; row[i]=F(1); row[j]=-lo; forms.append(row)
+        if hi is not None and not hi_closed:
+            row=[F(0)]*5; row[j]=hi; row[i]=F(-1); forms.append(row)
+    return forms
 
 def constraint_rows(ms,forced):
     A=[]
@@ -63,12 +81,18 @@ def main():
     if data.get("archive_sha256")!=h or len(data.get("certificates",[]))!=8:
         raise SystemExit("ABSTAIN: certificate manifest/archive mismatch")
     total_candidates=total_forced=total_rows=0
+    total_vertices=total_active_sets=0
     for cert in data["certificates"]:
         idx=cert["idx"]; rec=archive.get(idx)
         if rec is None or rec.get("type")!="UNIV_3":
             raise SystemExit(f"FAIL {idx}: missing/non-UNIV_3 archive record")
         forced,ncand=forced_rows(rec["ms"])
         A=constraint_rows(rec["ms"],forced)
+        verts,active=exact_vertices(rec["ms"])
+        avg=[sum((v[j] for v in verts),F(0))/len(verts) for j in range(5)]
+        if any(sum(row[j]*avg[j] for j in range(5))<=0 for row in strict_forms(rec["ms"])):
+            raise SystemExit(f"FAIL {idx}: strict positive domain not independently witnessed")
+        total_vertices+=len(verts); total_active_sets+=active
         if len(A)!=cert["row_count"] or len(forced)!=cert["forced_vector_count"]:
             raise SystemExit(f"FAIL {idx}: regenerated constraint dimensions differ")
         y=[F(0)]*len(A)
@@ -94,8 +118,11 @@ def main():
             "candidate_moves_enumerated":total_candidates,
             "unique_forced_gain_vectors":total_forced,
             "constraint_rows_rebuilt":total_rows,
+            "exact_vertices_rebuilt":total_vertices,
+            "active_sets_solved":total_active_sets,
+            "strict_domain_nonempty_checks":8,
             "exact_farkas_identities":8,
-            "claim":"Every admissible positive weight on each listed record is improved by at least one resource-preserving triple move with one gain coordinate identically zero.",
+            "claim":"For every admissible positive weight on each listed record, at least one resource-preserving triple move with one gain coordinate identically zero has strictly positive gain in the other coordinate.",
             "proof":"If no such move improved, every regenerated forced gain row would satisfy g dot lambda <= 0. The nonnegative exact multipliers combine these rows and valid closed-domain inequalities to either sum(lambda)<=0 or lambda_0<=0, contradicting normalization or strict positivity."}
     json.dump(result,open(a.output,"w",encoding="utf-8"),indent=2)
     print(json.dumps(result,indent=2))
